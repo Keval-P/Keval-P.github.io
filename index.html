@@ -3,38 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fbf9f9" />
-  <meta name="description" content="Keval Pandya — AI/ML Engineer focused on production computer vision, GPU inference optimization, Edge AI, and Generative AI systems." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Keval Pandya | AI/ML Engineer" />
-  <meta property="og:description" content="Building production AI systems — from model development to accelerated inference and deployment." />
-  <meta property="og:url" content="https://keval-p.github.io/" />
-  <title>Keval Pandya — AI/ML Engineer | Computer Vision, GPU Inference, Edge AI</title>
+  <meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141a20" media="(prefers-color-scheme: dark)" />
+  <title>Keval Pandya | AI/ML Engineer for Computer Vision, GPU Inference and Edge AI</title>
+  <meta name="description" content="Keval Pandya is an AI/ML engineer in Ahmedabad, India who makes computer vision models run in real time with TensorRT, CUDA, DeepStream and NVIDIA Jetson. Open source contributor to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers." />
+  <meta name="keywords" content="Keval Pandya, Keval-P, AI engineer, ML engineer, computer vision engineer, TensorRT, CUDA, DeepStream, NVIDIA Jetson, edge AI, GPU inference, Ultralytics, YOLO, Ahmedabad" />
   <meta name="author" content="Keval Pandya" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://keval-p.github.io/" />
+  <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Keval Pandya" />
   <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://keval-p.github.io/" />
+  <meta property="og:title" content="Keval Pandya | AI/ML Engineer" />
+  <meta property="og:description" content="Real-time computer vision on GPUs and Jetson devices, from PyTorch to TensorRT. Open source contributor to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers." />
+  <meta property="og:image" content="https://keval-p.github.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Keval Pandya, AI/ML engineer: real-time computer vision on GPUs and edge devices" />
   <meta property="profile:first_name" content="Keval" />
   <meta property="profile:last_name" content="Pandya" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="profile:username" content="Keval-P" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Keval Pandya | AI/ML Engineer" />
-  <meta name="twitter:description" content="Keval Pandya — AI/ML Engineer focused on production computer vision, GPU inference optimization, Edge AI, and Generative AI systems." />
+  <meta name="twitter:description" content="Real-time computer vision on GPUs and Jetson devices, from PyTorch to TensorRT." />
+  <meta name="twitter:image" content="https://keval-p.github.io/og.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://keval-p.github.io/",
-    "name": "Keval Pandya — AI/ML Engineer",
+    "name": "Keval Pandya | AI/ML Engineer",
+    "dateModified": "2026-12-04",
     "mainEntity": {
       "@type": "Person",
+      "@id": "https://keval-p.github.io/#person",
       "name": "Keval Pandya",
+      "alternateName": "Keval-P",
       "givenName": "Keval",
       "familyName": "Pandya",
       "jobTitle": "AI/ML Engineer",
+      "description": "AI/ML engineer specialising in real-time computer vision, GPU inference and edge AI.",
       "url": "https://keval-p.github.io/",
+      "image": "https://keval-p.github.io/og.png",
+      "email": "mailto:kevalpandya760@gmail.com",
+      "worksFor": { "@type": "Organization", "name": "WebOccult Technologies" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Shantilal Shah Engineering College, Bhavnagar" },
       "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
-      "knowsAbout": ["Computer vision", "Open source", "Edge AI", "GPU inference", "TensorRT", "NVIDIA DeepStream", "CUDA", "NVIDIA Jetson", "ONNX", "PyTorch"],
+      "award": "The Visionary award, WebOccult Technologies, 2026",
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "NVIDIA-Certified Associate: Generative AI and LLMs (NCA-GENL)", "credentialCategory": "certification" },
+        { "@type": "EducationalOccupationalCredential", "name": "TensorFlow Developer Certificate", "credentialCategory": "certification" },
+        { "@type": "EducationalOccupationalCredential", "name": "AI Programming with Python Nanodegree, Udacity", "credentialCategory": "certificate" }
+      ],
+      "knowsAbout": ["Computer vision", "GPU inference", "TensorRT", "CUDA", "NVIDIA DeepStream", "NVIDIA Jetson", "ONNX", "PyTorch", "Edge AI", "Vision-language models", "Open source"],
       "sameAs": [
         "https://github.com/Keval-P",
         "https://www.linkedin.com/in/keval-pandya-ai-ml-engineer",
@@ -46,675 +68,504 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('portfolio-theme');
-        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (systemDark ? 'dark' : 'light');
-      } catch (error) {
-        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f8f6f7;
-      --paper-2: #f5f0f1;
-      --ink: #191616;
-      --soft-ink: #6f4f56;
-      --muted: #917178;
-      --line: #e7dfe1;
-      --accent: #dc1d47;
-      --accent-deep: #a8112f;
-      --container: 1340px;
+      --paper: #eef1f2;
+      --ink: #18222c;
+      --muted: #56626d;
+      --rule: #c7ced3;
+      --before: #cdd5da;
+      --after: #0e7b83;
+      --link: #0b666d;
+      --measure: 68ch;
+      color-scheme: light dark;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #141a20;
+        --ink: #e4e9ec;
+        --muted: #98a4ad;
+        --rule: #2e3943;
+        --before: #2f3b45;
+        --after: #3fb6b4;
+        --link: #6fd0cd;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Archivo", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
-    ::selection { background: #e7d3d7; color: var(--ink); }
-    .site-shell { overflow: hidden; min-height: 100vh; position: relative; }
-    .site-shell::before {
-      content: "";
-      position: absolute; pointer-events: none;
-      width: 760px; height: 760px; right: -390px; top: -330px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(244,78,114,.10), transparent 67%);
-    }
-    .container { width: min(calc(100% - 104px), var(--container)); margin: 0 auto; }
-    .header { height: 108px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
-    .identity { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
-    .identity-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--ink); color: white; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -.08em; }
-    .identity-label { display: flex; flex-direction: column; gap: 1px; }
-    .identity-label strong { font-family: "Space Grotesk", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.035em; }
-    .identity-label small { font-size: 11px; color: var(--muted); letter-spacing: .09em; text-transform: uppercase; font-weight: 700; }
-    .nav-link { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .2s ease; }
-    .nav-link:hover { color: var(--accent); }
-    .nav-link svg { width: 17px; height: 17px; }
-    .hero { min-height: 622px; display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: clamp(45px, 6vw, 105px); padding-top: 46px; padding-bottom: 70px; position: relative; z-index: 1; }
-    .hero-copy { position: relative; padding-top: 32px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 13px; text-transform: uppercase; color: var(--accent); letter-spacing: .16em; font-size: 11px; font-weight: 700; line-height: 1.6; }
-    .eyebrow::before { content: ""; height: 7px; width: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(233,41,82,.11); }
+    a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--after); outline-offset: 3px; border-radius: 2px; }
+    .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem; z-index: 2; }
+    .skip:focus { left: 0.5rem; }
+
+    header.site { border-bottom: 1px solid var(--rule); }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-height: 4rem; flex-wrap: wrap; padding-block: 0.5rem; }
+    .home { color: var(--ink); text-decoration: none; font-weight: 700; font-stretch: 112%; }
+    header.site nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
+    header.site nav a { color: var(--muted); text-decoration: none; }
+    header.site nav a:hover { color: var(--ink); text-decoration: underline; }
+
+    .hero { padding: clamp(3rem, 8vw, 6rem) 0 0; }
     .hero h1 {
-      font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(76px, 8vw, 129px);
-      letter-spacing: -.088em; line-height: .93; font-weight: 600; margin: 34px 0 26px;
+      margin: 0;
+      font-size: clamp(3.2rem, 12.5vw, 10.5rem);
+      line-height: 0.88;
+      font-weight: 820;
+      font-stretch: 125%;
+      letter-spacing: -0.035em;
     }
-    .hero h1 span { display: block; }
-    .hero h1 .last-name { color: var(--accent); }
-    .hero-title { margin: 0 0 19px; font-family: "Space Grotesk", sans-serif; font-size: clamp(20px, 2.25vw, 29px); letter-spacing: -.047em; font-weight: 500; }
-    .hero-intro { margin: 0; max-width: 480px; color: var(--soft-ink); font-size: 16px; line-height: 1.85; }
-    .hero-action { display: inline-flex; gap: 22px; align-items: center; background: var(--ink); color: white; text-decoration: none; padding: 17px 22px 17px 24px; border-radius: 11px; margin-top: 31px; font-weight: 700; font-size: 13px; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
-    .hero-action:hover { transform: translateY(-3px); background: var(--accent-deep); box-shadow: 0 12px 24px rgba(156,30,58,.17); }
-    .hero-action svg { width: 18px; height: 18px; }
-    .visual {
-      position: relative; aspect-ratio: 1.05; min-height: 445px;
-      border: 1px solid #eae1e3; border-radius: 28px; overflow: hidden;
-      background:
-        radial-gradient(ellipse at 58% 42%, rgba(255,150,172,.4) 0, rgba(255,150,172,0) 43%),
-        linear-gradient(145deg, #f7f0f2, #f1e9eb 60%, #f5f1f2);
-      box-shadow: 0 24px 45px -42px rgba(52,41,44,.48), inset 0 1px 0 rgba(255,255,255,.7);
+    .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+    .hero h1 .line span { display: block; }
+    .hero .role { margin: 1.5rem 0 0; font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.35; max-width: 40ch; font-weight: 500; }
+    .hero .lede { margin: 1rem 0 0; color: var(--muted); max-width: 62ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .btn {
+      display: inline-block; padding: 0.7rem 1.1rem; border: 1px solid var(--ink);
+      color: var(--ink); text-decoration: none; font-weight: 600; border-radius: 3px;
+      transition: background-color .2s, border-color .2s, color .2s;
     }
-    .visual::before { content: ""; position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(to right,#ddb8c0 1px, transparent 1px),linear-gradient(to bottom,#ddb8c0 1px,transparent 1px); background-size: 39px 39px; mask-image: linear-gradient(to bottom,transparent,black 18%,black 80%,transparent); }
-    .visual-kicker { position: absolute; top: 31px; left: 32px; font-family: "Space Grotesk",sans-serif; text-transform: uppercase; font-size: 10px; letter-spacing: .15em; font-weight: 700; color: #845e66; }
-    .visual-index { position: absolute; right: 31px; top: 29px; color: #a37e86; font-size: 12px; font-family: "Space Grotesk",sans-serif; }
-    .orbit { position: absolute; left: 50%; top: 52%; border-radius: 50%; transform: translate(-50%,-50%); border: 1px solid rgba(177,79,100,.24); }
-    .orbit-a { width: 80%; aspect-ratio: 1; }
-    .orbit-b { width: 62%; aspect-ratio: 1; border-color: rgba(186,69,94,.3); }
-    .orbit-c { width: 44%; aspect-ratio: 1; border-color: rgba(186,69,94,.2); }
-    .orbit-a::after { content: ""; width: 8px; height: 8px; background: var(--accent); position: absolute; border-radius: 50%; left: 14%; top: 14%; box-shadow: 0 0 0 6px rgba(233,41,82,.11); }
-    .orbit-b::before { content: ""; width: 6px; height: 6px; background: #e66a85; position: absolute; border-radius: 50%; right: 11%; bottom: 16%; }
-    .center-piece { width: 29%; aspect-ratio: 1; position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%); border-radius: 50%; background: linear-gradient(145deg,#ff587c 0%,#e92c55 41%,#b91f40 100%); box-shadow: 0 30px 50px rgba(179,46,75,.24), inset -15px -17px 24px rgba(51,39,42,.22), inset 9px 9px 21px rgba(249,244,245,.38); }
-    .center-piece::after { content: ""; position: absolute; inset: 15%; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; }
-    .center-piece svg { position: absolute; width: 54%; top: 23%; left: 23%; color: white; opacity: .92; }
-    .visual-stamp { position: absolute; bottom: 30px; left: 32px; right: 32px; border-top: 1px solid rgba(164,100,114,.24); display: flex; justify-content: space-between; padding-top: 18px; color: #845b64; font-family: "Space Grotesk",sans-serif; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 600; }
-    .float-tag { background: rgba(255,255,255,.78); border: 1px solid rgba(211,161,172,.68); box-shadow: 0 12px 25px rgba(120,50,65,.065); border-radius: 9px; padding: 11px 15px; position: absolute; display: flex; gap: 9px; align-items: center; color: #302b2c; font-size: 12px; font-weight: 700; }
-    .float-tag i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #e74165; }
-    .float-tag.tag-one { top: 25%; right: 7%; transform: rotate(5deg); }
-    .float-tag.tag-two { left: 6%; top: 65%; transform: rotate(-5deg); }
-    .summary { display: grid; grid-template-columns: 1fr 2.06fr; gap: 70px; padding-top: 51px; padding-bottom: 65px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .section-label { font-family: "Space Grotesk",sans-serif; text-transform: uppercase; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; padding-top: 6px; }
-    .section-label span { color: #b19399; margin-right: 15px; }
-    .summary-copy { margin: 0; font-size: clamp(18px, 2.05vw, 25px); line-height: 1.62; letter-spacing: -.025em; font-family: "Space Grotesk",sans-serif; font-weight: 400; color: #292526; }
-    .summary-copy strong { font-weight: 600; color: #1e1a1b; }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn:hover { background: var(--after); border-color: var(--after); color: #fff; }
 
-    /* Technical skills */
-    .skills { padding-top: 83px; padding-bottom: 94px; }
-    .skills-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 31px; }
-    .skills-title { margin: 18px 0 0; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: clamp(35px, 4.4vw, 55px); line-height: 1.08; letter-spacing: -.065em; }
-    .skills-subtitle { max-width: 390px; margin: 0 0 4px; color: var(--soft-ink); font-size: 14px; line-height: 1.75; }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .skill-card { position: relative; background: rgba(255,255,255,.65); border: 1px solid var(--line); border-radius: 18px; padding: 28px 27px 30px; min-height: 225px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
-    .skill-card:hover { border-color: #f29caf; transform: translateY(-3px); box-shadow: 0 18px 30px -28px rgba(52,41,44,.45); }
-    .skill-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-    .skill-card-num { font-family: "Space Grotesk",sans-serif; color: #a78088; font-size: 12px; font-weight: 600; }
-    .skill-card-mark { width: 36px; height: 36px; border: 1px solid #eedee2; background: #faf5f6; border-radius: 8px; display: grid; place-items: center; color: var(--accent); font-size: 18px; font-family: "Space Grotesk",sans-serif; font-weight: 600; }
-    .skill-card h3 { font-family: "Space Grotesk",sans-serif; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.035em; margin: 0 0 20px; }
-    .skill-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
-    .skill-list li { border: 1px solid #ede5e7; background: #fbf9f9; color: #633e46; border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: 600; line-height: 1.3; }
-    .skill-card:last-child { grid-column: 1 / -1; min-height: 185px; }
-    .skill-card--pending { background: rgba(246,241,242,.68); border-style: dashed; }
-    .skill-pending { margin: 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
-    .header-actions { display: flex; align-items: center; gap: 32px; }
-    .nav-link.secondary { color: var(--soft-ink); }
-    .nav-link.secondary:hover { color: var(--accent); }
-    @media (max-width: 1100px) {
-      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .skill-card { min-height: 0; }
+    /* One load sequence: the name rises, then the frame bars shrink to their measured times. */
+    .js .hero h1 .line span { transform: translateY(105%); }
+    .js .hero .role, .js .hero .lede, .js .hero .actions { opacity: 0; }
+    .js.ready .hero h1 .line span { transform: none; transition: transform .9s cubic-bezier(.2,.75,.1,1); }
+    .js.ready .hero h1 .line + .line span { transition-delay: .1s; }
+    .js.ready .hero .role, .js.ready .hero .lede, .js.ready .hero .actions { opacity: 1; transition: opacity .7s .45s; }
+
+    .frames { margin: 3.5rem 0 0; border-top: 2px solid var(--ink); padding: 1.5rem 0 0; }
+    .frames-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+    .frames h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+    .frames .note { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; max-width: var(--measure); }
+    .replay { font: inherit; font-size: 0.9rem; font-weight: 600; background: none; color: var(--ink); border: 1px solid var(--rule); padding: 0.45rem 0.85rem; border-radius: 3px; cursor: pointer; }
+    .replay:hover { border-color: var(--ink); }
+    .legend { display: flex; gap: 1.25rem; margin: 1.25rem 0 0.25rem; font-size: 0.88rem; color: var(--muted); }
+    .legend span::before { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.4em; vertical-align: -0.1em; background: var(--before); }
+    .legend span.a::before { background: var(--after); }
+    .frames ol { list-style: none; margin: 0; padding: 0; }
+    .frames li {
+      display: grid; grid-template-columns: 14rem 1fr 10rem; gap: 0.35rem 1.25rem; align-items: center;
+      padding: 0.9rem 0; border-bottom: 1px solid var(--rule);
     }
+    .frames .name { font-weight: 600; line-height: 1.25; }
+    .frames .name small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+    .track { display: grid; gap: 4px; }
+    .bar { height: 12px; background: var(--before); transform-origin: left center; }
+    .bar.after { background: var(--after); transform: scaleX(var(--f)); }
+    .frames.playing .bar.after { transition: transform 1.5s cubic-bezier(.25,.8,.2,1); transition-delay: calc(var(--i) * 90ms); }
+    .frames.reset .bar.after { transform: scaleX(1); transition: none; }
+    .frames .val { text-align: right; line-height: 1.3; }
+    .frames .val b { display: block; font-size: 1.15rem; font-stretch: 112%; }
+    .frames .val span { color: var(--muted); font-size: 0.85rem; }
+
+    section.block { padding: clamp(4rem, 8vw, 6rem) 0 0; }
+    .block h2.title {
+      margin: 0 0 0.6rem; font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1; font-weight: 800;
+      font-stretch: 118%; letter-spacing: -0.02em;
+    }
+    .block .intro { margin: 0 0 2rem; color: var(--muted); max-width: var(--measure); }
+
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 1rem 3rem; border-top: 1px solid var(--rule); }
+    .project { padding: 2rem 0; }
+    .project h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; font-weight: 700; }
+    .project .result { margin: 1rem 0 0; }
+    .project .result b { display: block; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.05; font-weight: 800; font-stretch: 112%; color: var(--after); }
+    .project .result span { color: var(--muted); font-size: 0.92rem; }
+    .project p { margin: 0; max-width: var(--measure); }
+    .project ul.points { margin: 0.9rem 0 0; padding-left: 1.1rem; max-width: var(--measure); }
+    .project ul.points li { margin: 0.35rem 0; }
+    .project ul.points li::marker { color: var(--after); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .tags li { font-size: 0.82rem; padding: 0.15rem 0.5rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); }
+
+    .oss-total { font-size: clamp(1.15rem, 2vw, 1.35rem); max-width: 54ch; margin: 0 0 2rem; }
+    .oss-total b { color: var(--after); font-stretch: 112%; }
+    .repo { padding: 1.25rem 0; }
+    .repo h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .repo h3 small { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+    .repo ul { margin: 0; padding: 0; list-style: none; }
+    .repo li { margin: 0 0 0.5rem; }
+    .repo li:last-child { margin: 0; }
+    .repo time { color: var(--muted); font-size: 0.85rem; margin-left: 0.45rem; white-space: nowrap; }
+
+    .fact { padding: 1.1rem 0; }
+    .fact h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .fact p { margin: 0 0 0.4rem; max-width: var(--measure); }
+    .fact p:last-child { margin: 0; }
+    .fact .sub { color: var(--muted); }
+
+    .skills { columns: 3 16rem; column-gap: 3rem; }
+    .skills div { break-inside: avoid; padding: 1rem 0 1.25rem; border-top: 1px solid var(--rule); }
+    .skills h3 { margin: 0 0 0.45rem; font-size: 1rem; font-weight: 700; }
+    .skills p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .contact { padding: clamp(4.5rem, 10vw, 8rem) 0 3.5rem; }
+    .contact p { margin: 0 0 1rem; max-width: 52ch; font-size: 1.15rem; }
+    .contact .mail {
+      display: inline-block; font-size: clamp(1.45rem, 5.2vw, 3.6rem); font-weight: 800; line-height: 1.05;
+      font-stretch: 110%; letter-spacing: -0.02em; color: var(--ink); text-decoration-color: var(--after);
+      text-decoration-thickness: 3px; overflow-wrap: anywhere;
+    }
+    .contact .mail:hover { color: var(--after); }
+    .contact .elsewhere { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.75rem; }
+    footer.site { border-top: 1px solid var(--rule); padding: 1.25rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
+
     @media (max-width: 760px) {
-      .skills { padding-top: 54px; padding-bottom: 61px; }
-      .skills-heading { display: block; margin-bottom: 24px; }
-      .skills-title { margin-top: 15px; font-size: 40px; }
-      .skills-subtitle { margin-top: 14px; }
-      .skills-grid { grid-template-columns: 1fr; gap: 12px; }
-      .skill-card:last-child { grid-column: auto; min-height: 0; }
-      .skill-card { padding: 23px 22px 25px; }
-      .skill-card-top { margin-bottom: 20px; }
-      .skill-card h3 { font-size: 18px; margin-bottom: 17px; }
-      .header-actions { gap: 18px; }
+      .frames li { grid-template-columns: 1fr auto; }
+      .frames .track { grid-column: 1 / -1; grid-row: 2; }
+      .row { grid-template-columns: 1fr; gap: 0.75rem; }
+      header.site nav { gap: 0.9rem; }
     }
-    @media (max-width: 400px) {
-      .header-actions { gap: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .hero h1 .line span { transform: none; }
+      .js .hero .role, .js .hero .lede, .js .hero .actions { opacity: 1; }
+      *, .frames.playing .bar.after { transition: none !important; }
     }
-    .footer { min-height: 109px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer span { font-size: 12px; color: var(--muted); }
-    .footer a { color: var(--soft-ink); text-decoration: none; font-weight: 700; font-size: 12px; }
-    .footer a:hover { color: var(--accent); }
-    @media (max-width: 1100px) {
-      .container { width: min(calc(100% - 70px), var(--container)); }
-      .hero { gap: 36px; min-height: 560px; }
-      .hero h1 { font-size: clamp(66px, 8.5vw, 100px); }
-      .visual { min-height: 375px; }
+    @media print {
+      header.site nav, .replay, .actions { display: none; }
+      :root { --paper: #fff; --ink: #000; }
     }
-    @media (max-width: 760px) {
-      .container { width: calc(100% - 42px); }
-      .header { height: 82px; }
-      .identity-label small { font-size: 10px; }
-      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 37px; padding-top: 29px; padding-bottom: 42px; min-height: 0; }
-      .hero-copy { padding-top: 15px; }
-      .hero h1 { font-size: clamp(64px, 13.5vw, 100px); margin: 24px 0 21px; letter-spacing: -.085em; }
-      .hero-title { font-size: 21px; }
-      .hero-intro { font-size: 15px; line-height: 1.8; }
-      .visual { width: 100%; min-height: 0; aspect-ratio: 1.32; border-radius: 22px; }
-      .float-tag { padding: 8px 11px; font-size: 10px; }
-      .visual-kicker { top: 22px; left: 22px; font-size: 9px; }
-      .visual-index { top: 21px; right: 22px; }
-      .visual-stamp { left: 22px; right: 22px; bottom: 18px; padding-top: 14px; font-size: 9px; }
-      .summary { display: flex; flex-direction: column; gap: 22px; padding-top: 41px; padding-bottom: 45px; }
-      .summary-copy { font-size: 19px; line-height: 1.58; }
-      .footer { min-height: 96px; }
-    }
-    @media (max-width: 400px) {
-      .identity-label small { display: none; }
-      .identity-mark { width: 38px; height: 38px; }
-      .nav-link { font-size: 12px; gap: 6px; }
-      .eyebrow { font-size: 9px; letter-spacing: .1em; }
-      .hero h1 { font-size: 62px; }
-      .summary-copy { font-size: 18px; }
-      .visual { aspect-ratio: 1.13; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-
-    /* Portfolio design refresh — editorial layout, layered depth, and polished interaction */
-    :root { --paper: #fcf9fa; --paper-2: #f7f1f2; --ink: #1b1617; --soft-ink: #714c54; --line: #ede5e7; --accent: #dc1d47; --accent-deep: #a8112f; }
-    body { background: radial-gradient(ellipse at 85% 3%, #f7f1f2 0, transparent 33%), var(--paper); }
-    .site-shell::before { width: 850px; height: 850px; right: -400px; top: -340px; background: radial-gradient(circle,rgba(255,61,103,.12),transparent 67%); }
-    .header { height: 92px; }
-    .identity-mark { border-radius: 12px; background: linear-gradient(135deg,#1b1617,#a03048); box-shadow: 0 8px 24px rgba(38,31,32,.12); }
-    .nav-link.secondary { padding: 9px 14px; border-radius: 9px; }
-    .nav-link.secondary:hover { background: #f7f1f2; }
-    .hero { min-height: 665px; }
-    .hero h1 { text-wrap: balance; }
-    .hero h1 .last-name { background: linear-gradient(100deg,#f61b4b 5%,#dd4264 93%); background-clip: text; -webkit-background-clip: text; color: transparent; }
-    .hero-intro { max-width: 510px; }
-    .hero-action { border-radius: 12px; box-shadow: 0 10px 24px rgba(27,22,23,.14); }
-    .hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 31px 0 0 14px; padding: 16px 18px; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #deb6be; border-radius: 12px; background: rgba(255,255,255,.75); transition: border-color .2s, transform .2s, background .2s; }
-    .hero-secondary:hover { transform: translateY(-2px); border-color: #f87a95; background: #fff; }
-    .hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 29px; }
-    .hero-proof span { border: 1px solid #ece1e3; border-radius: 999px; padding: 7px 11px; font-size: 11px; font-weight: 700; color: #754f57; background: rgba(255,255,255,.76); }
-    .visual { box-shadow: 0 28px 72px -54px rgba(51,41,43,.55); }
-    .summary { position: relative; }
-    .summary-copy { max-width: 1070px; }
-    .skills { padding-top: 100px; }
-    .skills-heading { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-    .skills-grid { gap: 18px; }
-    .skill-card { overflow: hidden; background: rgba(255,255,255,.82); border: 1px solid #eee4e6; border-radius: 20px; box-shadow: 0 9px 25px -25px rgba(45,38,39,.45); }
-    .skill-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg,#f61b4b,#ff8ba4); opacity: 0; transition: opacity .2s; }
-    .skill-card:hover::before { opacity: 1; }
-    .skill-card:hover { border-color: #f69eb1; transform: translateY(-4px); box-shadow: 0 22px 44px -30px rgba(124,33,52,.33); }
-    .skill-card-mark { width: 39px; height: 39px; border-radius: 12px; background: #f9f3f4; border-color: #f4ebed; font-size: 19px; }
-    .skill-card h3 { font-size: 20px; letter-spacing: -.035em; }
-    .skill-list li { border-radius: 8px; background: #f9f6f6; border-color: #f0eaeb; color: #6e424b; transition: background .2s, border-color .2s; }
-    .skill-card:hover .skill-list li { background: #fdfafb; border-color: #f1e5e8; }
-    .skill-card--pending { background: #f8f5f5; }
-    @media (max-width: 760px) { .header { height: 79px; } .hero-secondary { margin-top: 12px; margin-left: 0; } .hero-proof { margin-top: 23px; } .skills { padding-top: 70px; } .skill-card h3 { font-size: 18px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .skill-card, .hero-action, .hero-secondary { transition: none; } }
-
-    /* Portfolio 2.0 — typography, editorial contrast, and case-study visuals */
-    :root { --paper:#fbf9f9; --paper-2:#f8f1f3; --ink:#161213; --soft-ink:#724d55; --line:#ebe3e5; --accent:#dc1d47; --accent-deep:#a8112f; }
-    body { background: var(--paper); }
-    .site-shell { background: radial-gradient(ellipse 65% 19% at 80% 2%,rgba(242,230,233,.48),transparent 78%); }
-    .container { width:min(calc(100% - 112px),1260px); }
-    .header { height:90px; border-color:rgba(213,170,180,.55); }
-    .identity-mark { width:43px; height:43px; border-radius:12px; }
-    .header-actions { gap:28px; }
-    .nav-contact { background:#161213; color:white; padding:11px 17px; border-radius:9px; }
-    .nav-contact:hover { color:white; background:var(--accent); }
-    .hero { min-height:640px; gap:clamp(38px,5vw,80px); padding-top:62px; padding-bottom:75px; }
-    .hero-copy { padding-top:0; }
-    .eyebrow { color:#c32e4e; letter-spacing:.12em; font-size:11px; }
-    .eyebrow-divider { color:#d59ca8; }
-    .hero h1 { font-size:clamp(72px,8vw,124px); margin:30px 0 26px; }
-    .hero h1 .last-name { background:linear-gradient(105deg,#f51c4b,#d44e6b); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero-title { font-weight:600; font-size:clamp(20px,2.2vw,28px); }
-    .hero-intro { max-width:510px; }
-    .hero-intro strong { color:var(--ink); font-weight:700; }
-    .hero-action { background:#1b1718; }
-    .hero-secondary { background:transparent; }
-    .hero-proof span { border-color:#ede4e6; background:#fff; }
-    .visual { min-height:445px; border:1px solid #2a2526; border-radius:27px; background:radial-gradient(circle at 50% 50%,rgba(165,46,72,.26),transparent 47%),linear-gradient(145deg,#171314,#211b1c 62%,#130f10); box-shadow:0 40px 90px -55px rgba(29,23,24,.8); }
-    .visual::before { background-image:linear-gradient(to right,rgba(237,120,146,.11) 1px,transparent 1px),linear-gradient(to bottom,rgba(237,120,146,.11) 1px,transparent 1px); opacity:1; }
-    .visual-kicker { color:#eda9b8; display:flex; align-items:center; gap:9px; }
-    .visual-index { color:#c18592; }
-    .live-dot,.availability-dot { width:7px; height:7px; display:inline-block; flex:none; border-radius:50%; background:#64e2ae; box-shadow:0 0 0 4px rgba(100,226,174,.13); }
-    .orbit { border-color:rgba(247,99,131,.3); }
-    .orbit-b { border-color:rgba(247,99,131,.45); }
-    .orbit-c { border-color:rgba(247,99,131,.24); }
-    .center-piece { background:linear-gradient(145deg,#ff6486,#f12b56 50%,#a51c3a); box-shadow:0 15px 75px rgba(248,44,88,.45),inset 0 2px 16px rgba(255,255,255,.2); }
-    .float-tag { color:#f3e8eb; background:rgba(36,31,32,.88); border-color:rgba(222,108,133,.35); box-shadow:0 12px 25px rgba(0,0,0,.12); }
-    .float-tag i { background:#ff5c7f; }
-    .visual-stamp { color:#d795a3; border-color:rgba(215,149,163,.25); }
-    .impact-band { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) 1.1fr; gap:0; background:#fff; border:1px solid #ece4e6; border-radius:20px; box-shadow:0 18px 44px -38px rgba(38,30,32,.35); overflow:hidden; margin-bottom:78px; }
-    .impact-item { min-height:123px; padding:26px 25px; display:flex; flex-direction:column; justify-content:center; gap:6px; border-right:1px solid #f1eaec; }
-    .impact-item:last-child { border-right:0; }
-    .impact-value { font:600 33px/1 "Space Grotesk",sans-serif; letter-spacing:-.07em; }
-    .impact-plus { color:var(--accent); }
-    .impact-unit { font-size:16px; letter-spacing:-.04em; }
-    .impact-arrow { color:#c87083; font-size:22px; margin:0 3px; }
-    .impact-label { color:#946f77; font-size:11px; font-weight:700; letter-spacing:.025em; }
-    .impact-availability { flex-direction:row; align-items:center; gap:12px; background:#fbf8f9; color:#754550; font-size:12px; font-weight:700; }
-    .summary { padding-top:45px; padding-bottom:80px; border-top:0; }
-    .summary-copy { font-size:clamp(18px,2vw,24px); }
-    .work-section { padding-top:102px; padding-bottom:105px; }
-    .work-heading { display:flex; justify-content:space-between; align-items:end; gap:45px; margin-bottom:34px; }
-    .work-heading h2 { margin:19px 0 0; font:600 clamp(38px,4.9vw,66px)/1.07 "Space Grotesk",sans-serif; letter-spacing:-.065em; }
-    .work-heading h2 em { font-style:normal; color:var(--accent); }
-    .work-heading p { max-width:310px; margin:0 0 6px; color:var(--soft-ink); font-size:14px; line-height:1.8; }
-    .work-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:17px; }
-    .work-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid #ebe0e3; border-radius:21px; background:#fff; transition:transform .25s,border-color .25s,box-shadow .25s; }
-    .work-card:hover { transform:translateY(-4px); border-color:#f19eb0; box-shadow:0 22px 55px -36px rgba(52,41,43,.3); }
-    .work-card-top { display:flex; justify-content:space-between; align-items:center; padding:21px 23px 18px; }
-    .work-index { color:#9f7780; font:700 10px/1.4 "Space Grotesk",sans-serif; letter-spacing:.12em; }
-    .work-symbol { color:#bf425d; font-size:20px; }
-    .work-graphic { position:relative; height:186px; margin:0 14px; overflow:hidden; border-radius:12px; }
-    .work-graphic-safety { background:radial-gradient(circle at 60% 45%,#722939,#191516 72%); }
-    .work-graphic-safety::before,.work-graphic-face::before { content:""; position:absolute; inset:0; background-image:linear-gradient(to right,rgba(252,151,173,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(252,151,173,.1) 1px,transparent 1px); background-size:24px 24px; }
-    .scan-frame { width:118px; height:114px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border:1px solid rgba(121,209,234,.27); }
-    .scan-corner { width:18px; height:18px; position:absolute; border-color:#6ce8e1; border-style:solid; }
-    .scan-corner.tl { top:-1px; left:-1px; border-width:2px 0 0 2px; }.scan-corner.tr { top:-1px; right:-1px; border-width:2px 2px 0 0; }.scan-corner.bl { bottom:-1px; left:-1px; border-width:0 0 2px 2px; }.scan-corner.br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
-    .scan-cross { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#8ddbe2; font:300 28px/1 "Space Grotesk",sans-serif; }
-    .scan-label { position:absolute; bottom:12px; left:14px; font:700 9px/1 "Space Grotesk",sans-serif; letter-spacing:.13em; color:#d5909f; }
-    .work-graphic-gate { background:linear-gradient(145deg,#f4eaec,#f99aae); display:grid; place-items:center; }
-    .gate-track { position:absolute; inset:18px 25px; border:1px solid rgba(155,53,75,.28); transform:skewX(-16deg); display:flex; align-items:center; justify-content:space-around; }
-    .gate-track span { height:75%; width:1px; background:rgba(160,59,81,.24); }
-    .gate-readout { position:relative; font:700 83px/1 "Space Grotesk",sans-serif; letter-spacing:-.1em; color:#9f243f; text-shadow:0 5px 25px rgba(149,32,58,.16); }
-    .gate-readout small { font-size:17px; letter-spacing:0; margin-left:5px; }
-    .work-graphic-face { background:radial-gradient(circle at 50% 50%,#713442,#1d191a 70%); display:grid; place-items:center; }
-    .face-target { width:106px; height:120px; border:1px solid rgba(251,125,152,.35); border-radius:45% 45% 40% 40%; position:relative; }
-    .face-target span { position:absolute; width:10px; height:10px; border:2px solid #ff829d; border-radius:50%; }
-    .face-target span:nth-child(1){top:40%;left:22%}.face-target span:nth-child(2){top:40%;right:22%}.face-target span:nth-child(3){bottom:29%;left:46%}.face-target span:nth-child(4){bottom:12%;left:46%}
-    .face-signal { position:absolute; bottom:12px; left:14px; color:#e99faf; font:700 9px/1 "Space Grotesk",sans-serif; letter-spacing:.12em; }
-    .work-card-content { padding:24px 23px 25px; display:flex; flex:1; flex-direction:column; }
-    .work-card-content h3 { font:600 23px/1.22 "Space Grotesk",sans-serif; letter-spacing:-.04em; margin:0 0 13px; }
-    .work-card-content p { color:var(--soft-ink); font-size:13px; line-height:1.78; margin:0 0 23px; }
-    .work-result { display:flex; flex-direction:column; gap:5px; padding:16px 0; border-top:1px solid #f2ebed; margin-top:auto; }
-    .work-result strong { font:600 21px/1.2 "Space Grotesk",sans-serif; letter-spacing:-.04em; color:#ae1f3e; }
-    .work-result span { font-size:11px; color:#946a73; font-weight:600; }
-    .work-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:13px; }
-    .work-tags span { border:1px solid #ede5e7; border-radius:6px; padding:6px 8px; background:#fcf8f9; color:#744c55; font-size:10px; font-weight:700; }
-    .skills { padding-top:105px; border-top:1px solid var(--line); }
-    .skills-heading { margin-bottom:35px; }
-    .skill-card { background:#fff; }
-    .skill-card h3 { max-width:270px; }
-    .contact-section { margin-top:40px; margin-bottom:35px; border-radius:26px; padding:62px 64px; background:radial-gradient(ellipse at 85% 20%,rgba(200,62,92,.4),transparent 50%),linear-gradient(125deg,#1a1516,#272021); color:#fff; display:flex; justify-content:space-between; align-items:center; gap:35px; }
-    .contact-eyebrow { font:700 11px/1.5 "Space Grotesk",sans-serif; letter-spacing:.16em; color:#ff88a1; }
-    .contact-section h2 { font:600 clamp(30px,3.8vw,53px)/1.1 "Space Grotesk",sans-serif; letter-spacing:-.06em; margin:15px 0 16px; }
-    .contact-section h2 em { font-style:normal; color:#ff829d; }
-    .contact-section p { color:#d8aeb7; font-size:14px; line-height:1.75; max-width:530px; margin:0; }
-    .contact-button { flex:none; display:inline-flex; align-items:center; gap:26px; text-decoration:none; background:#fff; color:#211b1c; padding:18px 22px; border-radius:11px; font-weight:700; font-size:13px; transition:transform .2s,background .2s; }
-    .contact-button:hover { transform:translateY(-3px); background:#f7eff1; }
-    @media(max-width:1100px) { .container{width:min(calc(100% - 70px),1260px)} .impact-band{grid-template-columns:repeat(3,1fr)} .impact-availability{grid-column:1/-1;min-height:55px;border-top:1px solid #f1eaec} .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .work-card-featured{grid-column:1/-1} .work-card-featured .work-graphic{height:220px} }
-    @media(max-width:760px) { .container{width:calc(100% - 40px)} .header{height:78px} .header-actions{gap:11px} .nav-contact{padding:9px 11px} .nav-work{display:none} .hero{padding-top:30px;min-height:0} .hero h1{font-size:clamp(61px,13.2vw,92px)} .visual{min-height:0} .impact-band{grid-template-columns:1fr 1fr;margin-bottom:40px} .impact-item{padding:20px 18px;min-height:107px} .impact-item:nth-child(2){border-right:0} .impact-item:nth-child(3){grid-column:1/-1;border-top:1px solid #f1eaec} .impact-availability{grid-column:1/-1} .impact-value{font-size:29px} .summary{padding-bottom:50px} .work-section{padding-top:62px;padding-bottom:67px} .work-heading{display:block} .work-heading p{margin-top:15px} .work-grid{grid-template-columns:1fr} .work-card-featured{grid-column:auto} .work-graphic{height:190px} .work-card-featured .work-graphic{height:190px} .skills{padding-top:68px} .contact-section{padding:35px 28px;display:block;border-radius:20px} .contact-button{margin-top:25px} }
-    @media(max-width:400px) { .nav-contact{font-size:11px} .impact-label{font-size:10px} .contact-section{padding:29px 22px} }
-    @media(prefers-reduced-motion:reduce) { .work-card,.contact-button{transition:none} }
-
-
-    /* Accessible light/dark theme switcher */
-    .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:43px; height:42px; padding:0 12px; background:#fff; color:#2b2627; border:1px solid #e8dcdf; border-radius:11px; cursor:pointer; font:700 12px/1 "DM Sans",sans-serif; transition:background .2s,color .2s,border-color .2s,transform .2s; }
-    .theme-toggle:hover { transform:translateY(-2px); background:#f9f3f4; border-color:#eba0b0; }
-    .theme-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .theme-icon { width:19px; height:19px; flex:none; }
-    .theme-icon-sun { display:none; }
-    html[data-theme="dark"] .theme-icon-moon { display:none; }
-    html[data-theme="dark"] .theme-icon-sun { display:block; }
-    html[data-theme="dark"] { color-scheme:dark; --paper:#0f0c0d; --paper-2:#161213; --ink:#f9f3f4; --soft-ink:#c99ba5; --muted:#b7828d; --line:#272223; --accent:#dc1d47; --accent-deep:#a8112f; }
-    html[data-theme="dark"] body { background:var(--paper); color:var(--ink); }
-    html[data-theme="dark"] .site-shell { background:radial-gradient(ellipse 70% 19% at 80% 2%,rgba(131,49,67,.26),transparent 75%),var(--paper); }
-    html[data-theme="dark"] .site-shell::before { background:radial-gradient(circle,rgba(219,67,100,.1),transparent 67%); }
-    html[data-theme="dark"] .header { border-color:#292425; }
-    html[data-theme="dark"] .identity-mark { background:linear-gradient(135deg,#31292b,#c24560); color:#fff; }
-    html[data-theme="dark"] .identity-label small { color:#c08b97; }
-    html[data-theme="dark"] .nav-link.secondary { color:#d0a2ac; }
-    html[data-theme="dark"] .nav-link.secondary:hover { background:#201b1c; color:#fff; }
-    html[data-theme="dark"] .nav-contact { background:#f7f1f2; color:#1c1819; }
-    html[data-theme="dark"] .nav-contact:hover { background:#e9d5da; color:#1c1819; }
-    html[data-theme="dark"] .theme-toggle { background:#1c1819; color:#f5d28c; border-color:#5f303a; }
-    html[data-theme="dark"] .theme-toggle:hover { background:#282324; border-color:#a35768; }
-    html[data-theme="dark"] .eyebrow { color:#ff87a1; }
-    html[data-theme="dark"] .eyebrow::before { background:#ff7794; box-shadow:0 0 0 5px rgba(255,119,148,.14); }
-    html[data-theme="dark"] .eyebrow-divider { color:#915b66; }
-    html[data-theme="dark"] .hero h1 .last-name { background:linear-gradient(105deg,#ff7d99,#ff87a1); background-clip:text; -webkit-background-clip:text; color:transparent; }
-    html[data-theme="dark"] .hero-intro strong { color:#f7f0f2; }
-    html[data-theme="dark"] .hero-action { background:#ed3f65; color:#fff; box-shadow:0 10px 24px rgba(38,30,32,.3); }
-    html[data-theme="dark"] .hero-action:hover { background:#ff587c; }
-    html[data-theme="dark"] .hero-secondary { background:#1d1819; border-color:#62363f; color:#f6eef0; }
-    html[data-theme="dark"] .hero-secondary:hover { background:#262122; border-color:#c16075; }
-    html[data-theme="dark"] .hero-proof span { background:#1c1718; border-color:#2f2a2b; color:#daacb6; }
-    html[data-theme="dark"] .visual { border-color:#6d3642; }
-    html[data-theme="dark"] .impact-band { background:#1a1616; border-color:#2c2728; box-shadow:0 18px 44px -38px rgba(0,0,0,.65); }
-    html[data-theme="dark"] .impact-item { border-color:#292526; }
-    html[data-theme="dark"] .impact-availability { background:#1f1a1b; color:#e3abb7; border-color:#292526; }
-    html[data-theme="dark"] .impact-label { color:#c5959f; }
-    html[data-theme="dark"] .impact-arrow { color:#e58398; }
-    html[data-theme="dark"] .section-label { color:#ff89a2; }
-    html[data-theme="dark"] .section-label span { color:#9d6672; }
-    html[data-theme="dark"] .summary-copy { color:#d7a9b3; }
-    html[data-theme="dark"] .summary-copy strong { color:#f9f4f5; }
-    html[data-theme="dark"] .work-heading h2 em { color:#ff839e; }
-    html[data-theme="dark"] .work-card { background:#1a1616; border-color:#2e292a; }
-    html[data-theme="dark"] .work-card:hover { border-color:#bf6074; box-shadow:0 22px 55px -36px rgba(0,0,0,.65); }
-    html[data-theme="dark"] .work-index { color:#c795a0; }
-    html[data-theme="dark"] .work-symbol { color:#f38aa1; }
-    html[data-theme="dark"] .work-card-content p { color:#cb9ea8; }
-    html[data-theme="dark"] .work-result { border-color:#2d292a; }
-    html[data-theme="dark"] .work-result strong { color:#ff8fa7; }
-    html[data-theme="dark"] .work-result span { color:#c6929d; }
-    html[data-theme="dark"] .work-tags span { background:#211c1d; border-color:#322c2d; color:#d9adb6; }
-    html[data-theme="dark"] .work-graphic-gate { background:linear-gradient(145deg,#282123,#7d2538); }
-    html[data-theme="dark"] .gate-track { border-color:rgba(246,137,161,.34); }
-    html[data-theme="dark"] .gate-track span { background:rgba(246,137,161,.28); }
-    html[data-theme="dark"] .gate-readout { color:#ff89a3; text-shadow:0 5px 25px rgba(17,13,13,.4); }
-    html[data-theme="dark"] .skills-heading { border-color:#2d292a; }
-    html[data-theme="dark"] .skill-card { background:#1a1616; border-color:#2d292a; box-shadow:0 9px 25px -25px rgba(0,0,0,.8); }
-    html[data-theme="dark"] .skill-card:hover { border-color:#bb5c71; box-shadow:0 22px 44px -30px rgba(0,0,0,.7); }
-    html[data-theme="dark"] .skill-card-mark { background:#292324; border-color:#763543; color:#ead9dc; }
-    html[data-theme="dark"] .skill-card-num { color:#c2909b; }
-    html[data-theme="dark"] .skill-list li { background:#211d1e; border-color:#322c2e; color:#e7d9dc; }
-    html[data-theme="dark"] .skill-card:hover .skill-list li { background:#282223; border-color:#7c4350; }
-    html[data-theme="dark"] .skill-card--pending { background:#161213; border-style:dashed; }
-    html[data-theme="dark"] .skill-pending { color:#bf8a95; }
-    html[data-theme="dark"] .contact-section { border:1px solid #6d313e; background:radial-gradient(ellipse at 85% 20%,rgba(213,74,104,.3),transparent 50%),linear-gradient(125deg,#1e191b,#2c2426); }
-    html[data-theme="dark"] .contact-button { background:#f7f0f2; color:#1c1819; }
-    html[data-theme="dark"] .contact-button:hover { background:#eddde1; }
-    html[data-theme="dark"] .footer a { color:#d7a5b0; }
-    html[data-theme="dark"] .footer a:hover { color:#f2e6e9; }
-    @media(max-width:760px) { .theme-toggle { padding:0 10px; } .theme-toggle-label { display:none; } }
-    @media(max-width:530px) { .header-actions > a[href="https://github.com/Keval-P"] { display:none; } }
-    @media(max-width:370px) { .header-actions .nav-contact { display:none; } }
-    @media(prefers-reduced-motion:reduce) { .theme-toggle { transition:none; } }
-
-      .work-points { margin:14px 0 0; padding:0 0 0 18px; display:grid; gap:7px; font-size:13.5px; line-height:1.5; color:var(--soft-ink); }
-    .work-points li::marker { color:var(--accent); }
-    /* ---- motion: reveal on scroll, hero entrance, small live details ---- */
-    .scroll-progress { position:fixed; top:0; left:0; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--accent),#ff6082); z-index:1000; pointer-events:none; }
-    .summary-copy a { color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; }
-    @media(min-width:1101px) { .work-card-last { grid-column:1 / -1; } .work-card-last .work-graphic { height:170px; } }
-    @media(prefers-reduced-motion:no-preference) {
-      html.js-anim .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0ms); will-change:opacity,transform; }
-      html.js-anim .reveal.is-visible { opacity:1; transform:none; }
-      html.js-anim .work-card.reveal.is-visible:hover { transform:translateY(-4px); transition-delay:0ms; }
-      html.js-anim .hero-copy > * { opacity:0; animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
-      html.js-anim .hero-copy > *:nth-child(1) { animation-delay:.05s } html.js-anim .hero-copy > *:nth-child(2) { animation-delay:.15s }
-      html.js-anim .hero-copy > *:nth-child(3) { animation-delay:.25s } html.js-anim .hero-copy > *:nth-child(4) { animation-delay:.35s }
-      html.js-anim .hero-copy > *:nth-child(5) { animation-delay:.45s } html.js-anim .hero-copy > *:nth-child(6) { animation-delay:.55s }
-      html.js-anim .hero-copy > *:nth-child(n+7) { animation-delay:.65s }
-      html.js-anim .visual { opacity:0; animation:rise 1s cubic-bezier(.2,.7,.2,1) .3s forwards, drift 9s ease-in-out 1.4s infinite; }
-      .last-name { background:linear-gradient(100deg,var(--accent) 20%,#ff6082 40%,var(--accent) 60%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; animation:sheen 7s linear infinite; }
-      .live-dot, .availability-dot { animation:pulse 2s ease-in-out infinite; }
-      .gate-track span { animation:bars 1.8s ease-in-out infinite; transform-origin:50% 100%; }
-      .gate-track span:nth-child(2) { animation-delay:.2s } .gate-track span:nth-child(3) { animation-delay:.4s } .gate-track span:nth-child(4) { animation-delay:.6s }
-      .face-target span { animation:pulse 2.4s ease-in-out infinite; } .face-target span:nth-child(2) { animation-delay:.3s } .face-target span:nth-child(3) { animation-delay:.6s } .face-target span:nth-child(4) { animation-delay:.9s }
-      .scan-cross { animation:pulse 2s ease-in-out infinite; }
-      .work-tags span, .skill-list li, .hero-proof span { transition:transform .2s, color .2s, border-color .2s; }
-      .work-tags span:hover, .hero-proof span:hover { transform:translateY(-2px); color:var(--accent); }
-      .skill-card { transition:transform .25s, box-shadow .25s, border-color .25s; }
-      .skill-card:hover { transform:translateY(-4px); box-shadow:0 22px 55px -36px rgba(52,41,43,.3); }
-      .hero-action, .contact-button { transition:transform .2s, box-shadow .2s; }
-      .hero-action:hover, .contact-button:hover { transform:translateY(-2px); }
-    }
-    @keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
-    @keyframes drift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
-    @keyframes sheen { from { background-position:220% 0; } to { background-position:0 0; } }
-    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
-    @keyframes bars { 0%,100% { transform:scaleY(1); } 50% { transform:scaleY(.55); } }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="header container">
-      <a class="identity" href="/" aria-label="Keval Pandya, home">
-        <span class="identity-mark" aria-hidden="true">KP.</span>
-        <span class="identity-label"><strong>Keval Pandya</strong><small>AI / ML Engineer</small></span>
-      </a>
-      <nav class="header-actions" aria-label="Main navigation">
-        <a class="nav-link secondary nav-work" href="#work">Work</a>
-        <a class="nav-link secondary" href="#skills">Skills</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.7 8.7 0 0 1 10.9 3.5 8.7 8.7 0 1 0 20.5 13.1Z"/></svg>
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <span class="theme-toggle-label">Theme</span>
-        </button>
-        <a class="nav-link nav-contact" href="mailto:kevalpandya760@gmail.com">Contact <span aria-hidden="true">↗</span></a>
-      <a class="nav-link" href="https://github.com/Keval-P" target="_blank" rel="noopener noreferrer" aria-label="Visit Keval Pandya's GitHub profile">
-        GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="home" href="#top">Keval Pandya</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#open-source">Open source</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero container" aria-labelledby="hero-name">
-        <div class="hero-copy">
-          <div class="eyebrow">AI engineering <span class="eyebrow-divider" aria-hidden="true">/</span> Built for production</div>
-          <h1 id="hero-name"><span>Keval</span><span class="last-name">Pandya.</span></h1>
-          <p class="hero-title">AI/ML Engineer &amp; GPU Inference Specialist</p>
-          <p class="hero-intro">I turn ambitious AI models into reliable, real-time systems — optimizing the path from <strong>PyTorch to GPU inference</strong>, across edge devices and production infrastructure.</p>
-          <a class="hero-action" href="https://github.com/Keval-P" target="_blank" rel="noopener noreferrer">
-            Explore my GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
-          <a class="hero-secondary" href="#work">View selected work <span aria-hidden="true">↘</span></a>
-          <div class="hero-proof" aria-label="Areas of expertise"><span>Computer vision</span><span>GPU acceleration</span><span>Edge AI</span><span>LLM / RAG</span></div>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap">
+        <h1 id="name"><span class="line"><span>Keval</span></span><span class="line"><span>Pandya</span></span></h1>
+        <p class="role">AI/ML engineer who makes computer vision models run in real time on GPUs and edge devices.</p>
+        <p class="lede">For three years I have shipped production vision systems from Ahmedabad, India: logistics yards, factory safety, face recognition and number plate reading. I take models from PyTorch to TensorRT engines on NVIDIA RTX and Jetson hardware, and send fixes back to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:kevalpandya760@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/Keval-P" rel="me">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/keval-pandya-ai-ml-engineer" rel="me">LinkedIn</a>
         </div>
-        <div class="visual" role="img" aria-label="Abstract engineering illustration with connected circular layers representing AI systems from models to deployment">
-          <div class="visual-kicker"><span class="live-dot" aria-hidden="true"></span> ENGINEERING / IN PRODUCTION</div>
-          <div class="visual-index">CV · CUDA · EDGE</div>
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <div class="orbit orbit-c"></div>
-          <div class="center-piece">
-            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="m24 60 26-40 26 40-26 19-26-19Z" stroke="currentColor" stroke-width="3"/><path d="M50 20v59M24 60h52M24 60l26-11 26 11" stroke="currentColor" stroke-width="2" opacity=".7"/><circle cx="50" cy="49" r="5" fill="currentColor"/></svg>
+
+        <figure class="frames reset" id="frames" aria-labelledby="frames-title">
+          <div class="frames-head">
+            <div>
+              <h2 id="frames-title">Time per frame, before and after</h2>
+              <p class="note">Measured on the production systems described below. The grey bar is the original time to process one frame; the teal bar is the time after my optimisation work.</p>
+            </div>
+            <button class="replay" type="button" id="replay">Replay</button>
           </div>
-          <span class="float-tag tag-one"><i aria-hidden="true"></i> Accelerated AI</span>
-          <span class="float-tag tag-two"><i aria-hidden="true"></i> Real-time systems</span>
-          <div class="visual-stamp"><span>MODEL → INFERENCE → DEPLOYMENT</span><span>01 / 03</span></div>
-        </div>
-      </section>
+          <div class="legend" aria-hidden="true"><span>Before</span><span class="a">After</span></div>
+          <ol>
+            <li style="--i:0">
+              <div class="name">Gate automation<small>Multi-camera, RTX GPU</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.4"></div></div>
+              <div class="val"><b>24 → 60 FPS</b><span>41.7 → 16.7 ms</span></div>
+            </li>
+            <li style="--i:1">
+              <div class="name">Yard monitoring<small>Multi-camera, RTX GPU</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.2"></div></div>
+              <div class="val"><b>2 → 10 FPS</b><span>500 → 100 ms</span></div>
+            </li>
+            <li style="--i:2">
+              <div class="name">Danger zone monitoring<small>20 cameras on one Jetson Orin Nano</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.3"></div></div>
+              <div class="val"><b>3 → 10 FPS</b><span>333 → 100 ms</span></div>
+            </li>
+            <li style="--i:3">
+              <div class="name">Number plate recognition<small>Per camera</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.36"></div></div>
+              <div class="val"><b>3–5 → 11 FPS</b><span>about 250 → 91 ms</span></div>
+            </li>
+            <li style="--i:4">
+              <div class="name">DeepStream counting<small>4 GB Jetson</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.47"></div></div>
+              <div class="val"><b>7 → 15 FPS</b><span>143 → 67 ms</span></div>
+            </li>
+            <li style="--i:5">
+              <div class="name">Anomaly detection<small>Jetson Orin NX</small></div>
+              <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.1"></div></div>
+              <div class="val"><b>10× faster</b><span>5 s → 500 ms</span></div>
+            </li>
+          </ol>
+        </figure>
+      </div>
+    </section>
 
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="title" id="work-title">Work</h2>
+        <p class="intro">Systems I designed and built at WebOccult Technologies, running in production on customer sites.</p>
 
-
-      <section class="summary container" id="about" aria-labelledby="summary-title">
-        <h2 class="section-label" id="summary-title"><span>01 /</span> Professional summary</h2>
-        <p class="summary-copy">
-          <strong>AI/ML Engineer with 3 years of experience</strong> designing, developing, and deploying production AI systems across <strong>Computer Vision, GPU Inference, and Edge AI.</strong> Developed and deployed <strong>15+ AI solutions</strong> across industrial automation, logistics, safety monitoring, and face recognition projects. Experienced in end-to-end model development, inference optimization, and real-time multi-camera systems using PyTorch, ONNX, TensorRT, PyCUDA, DeepStream, and GStreamer, with a strong background in scalable AI architectures, hardware-specific optimization, VLM fine-tuning, and LLM/RAG applications.
-        </p>
-      </section>
-
-
-      <section class="work-section container" id="work" aria-labelledby="work-title">
-        <div class="work-heading">
+        <article class="project row">
           <div>
-            <div class="section-label"><span>02 /</span> Selected engineering work</div>
-            <h2 id="work-title">Built beyond the <em>prototype.</em></h2>
+            <h3>Logistics yard and gate automation</h3>
+            <p class="result"><b>24 → 60 FPS</b><span>System-wide gate throughput</span></p>
+            <ul class="tags"><li>TensorRT</li><li>PyCUDA</li><li>VLM</li><li>RTX and Jetson</li><li>Axelera</li></ul>
           </div>
-          <p>Real systems. Real constraints. From multi-camera vision pipelines to production-grade inference.</p>
+          <div>
+            <p>A multi-camera gate system that combines vehicle detection, container classification, OCR, damage inspection and metadata extraction with a vision-language model in one pipeline.</p>
+            <ul class="points">
+              <li>Raised throughput from 24 to 60 FPS for gate automation and from 2 to 10 FPS for yard monitoring.</li>
+              <li>FP16 TensorRT engines, PyCUDA pre- and post-processing and Numba, in a multiprocessing design with per-camera isolation, validated against FP32 baselines.</li>
+              <li>Fine-tuned a vision-language model with 4-bit quantisation (Unsloth), lifting end-to-end accuracy from 85% to 95%.</li>
+              <li>Custom-backbone detection and OCR models, with model surgery to run on the Axelera AIPU; deployed across RTX, Jetson and Axelera.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Danger zone monitoring</h3>
+            <p class="result"><b>5 → 20 cameras</b><span>3 → 10 FPS on a single Jetson Orin Nano</span></p>
+            <ul class="tags"><li>Jetson Orin</li><li>GStreamer</li><li>NVDEC</li><li>PyCUDA</li></ul>
+          </div>
+          <div>
+            <p>Real-time factory safety monitoring: detection, tracking and polygon restricted zones that stop machinery when a person enters and alert the monitoring portal.</p>
+            <ul class="points">
+              <li>Multi-object tracking and intrusion logic that cut false alerts from brief or partly hidden detections.</li>
+              <li>NVDEC, PyCUDA and multiprocessing cut CPU load by 60%, ended GPU starvation and lowered GPU memory from about 7 GB to 3–4 GB.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Multi-camera face recognition</h3>
+            <p class="result"><b>Python → C++</b><span>Lower latency and memory use</span></p>
+            <ul class="tags"><li>ONNX Runtime</li><li>TensorRT</li><li>Qdrant</li><li>FAISS</li><li>C++</li></ul>
+          </div>
+          <div>
+            <p>A recognition pipeline covering face detection, alignment, embedding extraction, vector search and anti-spoofing across many cameras.</p>
+            <ul class="points">
+              <li>Custom-trained detection and recognition models with fewer parameters, tracked with MLflow.</li>
+              <li>Local FAISS and cloud Qdrant matching with cosine similarity and HNSW indexing.</li>
+              <li>Ported from Python to C++ with the ONNX Runtime CUDA provider, native threads and preallocated buffers.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Industrial anomaly detection</h3>
+            <p class="result"><b>5 s → 500 ms</b><span>Per frame on Jetson Orin NX</span></p>
+            <ul class="tags"><li>Jetson Orin NX</li><li>Small objects</li><li>Model design</li></ul>
+          </div>
+          <div>
+            <p>A custom model for small-object and surface-defect detection on production lines.</p>
+            <ul class="points">
+              <li>Accuracy improved from 78% to 95% through training pipeline changes and detection head modifications.</li>
+              <li>Architecture fitted to an 8 GB Jetson Orin NX while keeping detection accuracy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Automatic number plate recognition</h3>
+            <p class="result"><b>70% → 95–98%</b><span>Recognition accuracy</span></p>
+            <ul class="tags"><li>TensorRT</li><li>OCR</li><li>Kubernetes</li><li>KEDA</li><li>RabbitMQ</li></ul>
+          </div>
+          <div>
+            <p>A two-stage system: plate detection with perspective correction, then a CTC recognition model tuned for regional plate formats and mixed lighting.</p>
+            <ul class="points">
+              <li>Retrained on hard cases (motion blur, night glare, skewed plates) and added confidence-weighted voting across the frames of each vehicle track.</li>
+              <li>Raised throughput from 3–5 to 11 FPS per camera with TensorRT engines and batched recognition.</li>
+              <li>Kubernetes workers autoscaled by KEDA and HPA on RabbitMQ queue depth, with automatic recovery of unhealthy pods.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Object detection and counting</h3>
+            <p class="result"><b>7 → 15 FPS</b><span>On a 4 GB NVIDIA Jetson</span></p>
+            <ul class="tags"><li>DeepStream</li><li>Jetson</li><li>Tracking</li></ul>
+          </div>
+          <div>
+            <p>A multi-camera DeepStream pipeline built on nvstreammux, nvinfer and nvtracker, counting objects by tracking ID and line crossing.</p>
+            <ul class="points">
+              <li>Multi-stream inference sped up with batching and FP16 TensorRT engines.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Digital twin monitoring</h3>
+            <p class="result"><b>Live floor map</b><span>People tracked across cameras</span></p>
+            <ul class="tags"><li>CUDA</li><li>Re-ID</li><li>Face recognition</li><li>Homography</li></ul>
+          </div>
+          <div>
+            <p>A multi-camera digital twin that shows where people are on a facility floor map in real time.</p>
+            <ul class="points">
+              <li>Person detection, face recognition and re-identification across cameras.</li>
+              <li>Image boxes mapped to floor coordinates through per-camera homography calibration and custom cross-camera matching.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="open-source" aria-labelledby="oss-title">
+      <div class="wrap">
+        <h2 class="title" id="oss-title">Open source</h2>
+        <p class="oss-total"><b>14 merged pull requests</b> in 9 projects, mostly speed and correctness fixes in the vision and inference tools I use at work.</p>
+
+        <div class="repo row">
+          <h3><a href="https://github.com/ultralytics/ultralytics/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">Ultralytics</a><small>YOLO detection, segmentation and pose</small></h3>
+          <ul>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27512">Faster rotated NMS and OBB validation by computing ProbIoU's shared terms once</a><time datetime="2026-12-03">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27511">Faster box and keypoint scaling with in-place tensor views</a><time datetime="2026-12-02">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27509">Faster NMS by skipping a confidence check that never removes a box</a><time datetime="2026-12-02">Dec 2026</time></li>
+          </ul>
         </div>
-        <div class="work-grid">
-          <article class="work-card work-card-featured">
-            <div class="work-card-top"><span class="work-index">01 / LOGISTICS</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-gate" aria-hidden="true"><div class="gate-track"><span></span><span></span><span></span><span></span></div><div class="gate-readout">60 <small>FPS</small></div></div>
-            <div class="work-card-content">
-              <h3>Logistics yard &amp; gate automation</h3>
-              <p>A multi-camera gate automation system that brings vehicle detection, container classification, OCR, damage inspection, and VLM-based metadata extraction into one pipeline.</p>
-              <ul class="work-points"><li>Raised system-wide throughput from 24 to 60 FPS for gate automation and from 2 to 10 FPS for yard monitoring.</li><li>FP16 TensorRT engines, PyCUDA pre/post-processing, and Numba in a multiprocessing design with per-camera isolation, validated against FP32 baselines.</li><li>Fine-tuned a vision-language model with 4-bit quantization (Unsloth), lifting end-to-end accuracy from 85% to 95%.</li><li>Custom-backbone detection and OCR models, with model surgery to run on the Axelera AIPU; deployed across RTX, Jetson, and Axelera.</li></ul>
-              <div class="work-result"><strong>24 → 60 FPS</strong><span>System-wide gate throughput</span></div>
-              <div class="work-tags"><span>TensorRT</span><span>PyCUDA</span><span>VLM</span><span>RTX &amp; Jetson</span></div>
-            </div>
-          </article>
-          <article class="work-card">
-            <div class="work-card-top"><span class="work-index">02 / INDUSTRIAL SAFETY</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-safety" aria-hidden="true"><div class="scan-frame"><span class="scan-corner tl"></span><span class="scan-corner tr"></span><span class="scan-corner bl"></span><span class="scan-corner br"></span><span class="scan-cross">+</span></div><span class="scan-label">MULTI-STREAM / LIVE</span></div>
-            <div class="work-card-content">
-              <h3>Danger zone monitoring</h3>
-              <p>Real-time industrial safety monitoring with object detection, tracking, and polygon-based restricted zones that stop machinery during intrusions and alert the monitoring portal.</p>
-              <ul class="work-points"><li>Multi-object tracking and intrusion logic that reduce false alerts from temporary or partially occluded detections.</li><li>NVDEC, PyCUDA, and multiprocessing cut CPU load by 60%, resolved GPU starvation, and lowered VRAM from ~7 GB to 3–4 GB.</li></ul>
-              <div class="work-result"><strong>5 → 20 cameras</strong><span>3 → 10 FPS on a single Jetson Orin Nano</span></div>
-              <div class="work-tags"><span>Jetson Orin</span><span>GStreamer</span><span>PyCUDA</span></div>
-            </div>
-          </article>
-          <article class="work-card">
-            <div class="work-card-top"><span class="work-index">03 / RECOGNITION SYSTEMS</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-face" aria-hidden="true"><div class="face-target"><span></span><span></span><span></span><span></span></div><div class="face-signal">EMBEDDING / MATCH</div></div>
-            <div class="work-card-content">
-              <h3>Multi-camera face recognition</h3>
-              <p>A multi-camera recognition pipeline covering face detection, alignment, embedding extraction, vector search, and anti-spoofing.</p>
-              <ul class="work-points"><li>Custom-trained detection and recognition models with fewer parameters, tracked with MLflow.</li><li>Local FAISS and cloud Qdrant matching with cosine similarity and HNSW indexing.</li><li>Migrated from Python to C++ with ONNX Runtime CUDA EP, native multithreading, and preallocated buffers.</li></ul>
-              <div class="work-result"><strong>Python → C++</strong><span>Lower latency and memory use</span></div>
-              <div class="work-tags"><span>ONNX Runtime</span><span>TensorRT</span><span>Qdrant</span><span>C++</span></div>
-            </div>
-          </article>
-          <article class="work-card">
-            <div class="work-card-top"><span class="work-index">04 / MODEL ARCHITECTURE</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-gate" aria-hidden="true"><div class="gate-track"><span></span><span></span><span></span><span></span></div><div class="gate-readout">500 <small>MS</small></div></div>
-            <div class="work-card-content">
-              <h3>Industrial anomaly detection</h3>
-              <p>A custom industrial anomaly detection model for small-object and surface-defect detection.</p>
-              <ul class="work-points"><li>Accuracy improved from 78% to 95% through training-pipeline optimization and detection-head modifications.</li><li>Architecture optimized for NVIDIA Jetson Orin NX (8 GB) while maintaining detection accuracy.</li></ul>
-              <div class="work-result"><strong>5 s → 500 ms</strong><span>Per frame, 10× faster</span></div>
-              <div class="work-tags"><span>Jetson Orin NX</span><span>Small objects</span><span>Model design</span></div>
-            </div>
-          </article>
-          <article class="work-card">
-            <div class="work-card-top"><span class="work-index">05 / PLATE RECOGNITION</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-gate" aria-hidden="true"><div class="gate-track"><span></span><span></span><span></span><span></span></div><div class="gate-readout">11 <small>FPS</small></div></div>
-            <div class="work-card-content">
-              <h3>Automatic number plate recognition</h3>
-              <p>A two-stage ANPR system: plate detection with perspective rectification, then a CTC recognition model tuned for regional plate formats and mixed lighting.</p>
-              <ul class="work-points"><li>Targeted retraining on hard cases (motion blur, night glare, skewed plates) and confidence-weighted multi-frame voting per vehicle track.</li><li>Throughput raised from 3–5 to 11 FPS per camera with TensorRT engines and batched recognition.</li><li>Kubernetes event workers autoscaled by KEDA and HPA on RabbitMQ queue depth, with automatic recovery of unhealthy pods.</li></ul>
-              <div class="work-result"><strong>70% → 95–98%</strong><span>Recognition accuracy</span></div>
-              <div class="work-tags"><span>TensorRT</span><span>OCR</span><span>Kubernetes</span><span>KEDA</span></div>
-            </div>
-          </article>
-          <article class="work-card">
-            <div class="work-card-top"><span class="work-index">06 / DEEPSTREAM</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-gate" aria-hidden="true"><div class="gate-track"><span></span><span></span><span></span><span></span></div><div class="gate-readout">15 <small>FPS</small></div></div>
-            <div class="work-card-content">
-              <h3>Object detection &amp; counting</h3>
-              <p>A multi-camera DeepStream pipeline built on nvstreammux, nvinfer, and nvtracker, with custom counting through tracking IDs and line-crossing logic.</p>
-              <ul class="work-points"><li>Multi-stream inference optimized with batching and FP16 TensorRT engines.</li></ul>
-              <div class="work-result"><strong>7 → 15 FPS</strong><span>On a 4 GB NVIDIA Jetson</span></div>
-              <div class="work-tags"><span>DeepStream</span><span>Jetson</span><span>Tracking</span></div>
-            </div>
-          </article>
-          <article class="work-card work-card-last">
-            <div class="work-card-top"><span class="work-index">07 / DIGITAL TWIN</span><span class="work-symbol" aria-hidden="true">↗</span></div>
-            <div class="work-graphic work-graphic-face" aria-hidden="true"><div class="face-target"><span></span><span></span><span></span><span></span></div><div class="face-signal">FLOOR MAP / RE-ID</div></div>
-            <div class="work-card-content">
-              <h3>Digital twin monitoring</h3>
-              <p>A multi-camera digital twin that renders live person positions on a facility floor map.</p>
-              <ul class="work-points"><li>Person detection, face recognition, and cross-camera re-identification.</li><li>2D boxes mapped to floor coordinates through per-camera homography calibration and custom cross-camera association logic.</li></ul>
-              <div class="work-result"><strong>Multi-camera</strong><span>Homography · Re-ID · Face recognition</span></div>
-              <div class="work-tags"><span>CUDA</span><span>Re-ID</span><span>Face recognition</span></div>
-            </div>
-          </article>
+        <div class="repo row">
+          <h3><a href="https://github.com/NVIDIA/TensorRT/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">NVIDIA TensorRT</a><small>Polygraphy debugging toolkit</small></h3>
+          <ul>
+            <li><a href="https://github.com/NVIDIA/TensorRT/pull/4974">Keep cosine similarity independent of output scale</a><time datetime="2026-12-03">Dec 2026</time></li>
+            <li><a href="https://github.com/NVIDIA/TensorRT/pull/4972">Apply --val-range to floats from the PyTorch data loader</a><time datetime="2026-12-03">Dec 2026</time></li>
+          </ul>
         </div>
-      </section>
+        <div class="repo row">
+          <h3><a href="https://github.com/huggingface/transformers/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">Hugging Face Transformers</a><small>Model library</small></h3>
+          <ul>
+            <li><a href="https://github.com/huggingface/transformers/pull/51562">Update DETR docs for the v5 image processor and backbone API</a><time datetime="2026-12-01">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
+          <h3><a href="https://github.com/AravisProject/aravis/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">Aravis</a><small>GigE Vision and USB3 camera library</small></h3>
+          <ul>
+            <li><a href="https://github.com/AravisProject/aravis/pull/1146">Ignore NUL padding at the end of GenICam XML data</a><time datetime="2026-12-02">Dec 2026</time></li>
+            <li><a href="https://github.com/AravisProject/aravis/pull/1144">Report locked features as read only</a><time datetime="2026-12-01">Dec 2026</time></li>
+            <li><a href="https://github.com/AravisProject/aravis/pull/1143">Stop the fake camera reading past the GenICam data</a><time datetime="2026-12-01">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
+          <h3><a href="https://github.com/vispy/vispy/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">VisPy</a><small>GPU scientific visualisation</small></h3>
+          <ul>
+            <li><a href="https://github.com/vispy/vispy/pull/2827">Fix flat and smooth shading for meshes with 2D vertices</a><time datetime="2026-12-04">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
+          <h3>Other projects<small>Geospatial, networking, CLI and messaging</small></h3>
+          <ul>
+            <li><a href="https://github.com/stac-utils/pystac/pull/1868">PySTAC: keep query and fragment in relative URL hrefs</a><time datetime="2026-12-01">Dec 2026</time></li>
+            <li><a href="https://github.com/ktbyers/netmiko/pull/3930">Netmiko: continue on Arista when 'terminal width' times out</a><time datetime="2026-12-01">Dec 2026</time></li>
+            <li><a href="https://github.com/python-cmd2/cmd2/pull/1848">cmd2: submit a pasted secret at its newline</a><time datetime="2026-12-01">Dec 2026</time></li>
+            <li><a href="https://github.com/rabbitmq/rabbitmq-stream-go-client/pull/550">RabbitMQ stream Go client: add SetInitialOffset to stream options</a><time datetime="2026-12-01">Dec 2026</time></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <section class="summary container" id="credentials" aria-labelledby="credentials-title">
-        <h2 class="section-label" id="credentials-title"><span>03 /</span> Experience &amp; credentials</h2>
-        <p class="summary-copy">
-          <strong>AI/ML Engineer, WebOccult Technologies Pvt. Ltd., Ahmedabad</strong> (Nov 2023 – Present). Received <strong>The Visionary award</strong> in March 2026.<br>
-          <strong>Certifications:</strong> NVIDIA-Certified Associate: Generative AI and LLMs (NCA-GENL), 2026 · TensorFlow Developer Certificate, 2024 · AI Programming with Python Nanodegree, Udacity, 2022.<br>
-          <strong>Education:</strong> B.E. in Information Technology, Shantilal Shah Engineering College, Bhavnagar (2019 – 2023).<br>
-          <strong>Community:</strong> Ranked 10th by reputation on <a href="https://ai.stackexchange.com/users/78733/keval-pandya" target="_blank" rel="noopener noreferrer">Artificial Intelligence Stack Exchange</a> in 2024.<br>
-          <strong>Open source:</strong> 14 merged pull requests in 9 projects, including <a href="https://github.com/ultralytics/ultralytics/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">Ultralytics</a> (3), <a href="https://github.com/NVIDIA/TensorRT/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">NVIDIA TensorRT</a> (2), <a href="https://github.com/huggingface/transformers/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">Hugging Face Transformers</a>, <a href="https://github.com/AravisProject/aravis/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">Aravis</a> (3), <a href="https://github.com/vispy/vispy/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">VisPy</a>, <a href="https://github.com/stac-utils/pystac/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">PySTAC</a>, <a href="https://github.com/ktbyers/netmiko/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">Netmiko</a> and <a href="https://github.com/python-cmd2/cmd2/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P" target="_blank" rel="noopener noreferrer">cmd2</a>.
-        </p>
-      </section>
+    <section class="block" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 class="title" id="exp-title">Experience</h2>
+        <p class="intro">Where I work, what I studied and the certificates I hold.</p>
+        <div class="fact row">
+          <h3>AI/ML Engineer</h3>
+          <div>
+            <p><strong>WebOccult Technologies Pvt. Ltd.</strong>, Ahmedabad. November 2023 to present.</p>
+            <p class="sub">Built and deployed 15+ AI systems for industrial automation, logistics, safety monitoring and face recognition. Received The Visionary award in March 2026.</p>
+          </div>
+        </div>
+        <div class="fact row">
+          <h3>Certifications</h3>
+          <div>
+            <p>NVIDIA-Certified Associate: Generative AI and LLMs (NCA-GENL), 2026</p>
+            <p>TensorFlow Developer Certificate, 2024</p>
+            <p>AI Programming with Python Nanodegree, Udacity, 2022</p>
+          </div>
+        </div>
+        <div class="fact row">
+          <h3>Education</h3>
+          <div><p>B.E. in Information Technology, Shantilal Shah Engineering College, Bhavnagar, 2019 to 2023</p></div>
+        </div>
+        <div class="fact row">
+          <h3>Community</h3>
+          <div><p>Ranked 10th by reputation on <a href="https://ai.stackexchange.com/users/78733/keval-pandya" rel="me">Artificial Intelligence Stack Exchange</a> in 2024.</p></div>
+        </div>
+      </div>
+    </section>
 
-      <section class="skills container" id="skills" aria-labelledby="skills-title"><div class="skills-heading"><div><div class="section-label"><span>04 /</span> Technical expertise</div><h2 class="skills-title" id="skills-title">Skills &amp; technologies<span style="color:var(--accent)">.</span></h2></div><p class="skills-subtitle">Technologies and model families grouped by function, with languages, frameworks, architectures, inference tools, and infrastructure kept separate.</p></div><div class="skills-grid"><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">01 / 15</span><span class="skill-card-mark" aria-hidden="true">📁</span></div><h3>Programming Languages</h3><ul class="skill-list"><li>Python</li><li>C++</li><li>CUDA C++ / PyCUDA</li><li>Bash / Shell</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">02 / 15</span><span class="skill-card-mark" aria-hidden="true">🤖</span></div><h3>Deep Learning Frameworks</h3><ul class="skill-list"><li>PyTorch</li><li>PyTorch Lightning</li><li>TensorFlow</li><li>Keras</li><li>PaddlePaddle</li><li>Hugging Face Transformers</li><li>Unsloth</li><li>Ultralytics</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">03 / 15</span><span class="skill-card-mark" aria-hidden="true">🧠</span></div><h3>Computer Vision Model Architectures</h3><ul class="skill-list"><li>YOLO (v1–v26)</li><li>ResNet</li><li>MobileNet (V1–V4)</li><li>Vision Transformer (ViT)</li><li>SegFormer</li><li>Mask2Former</li><li>U-Net</li><li>V-Net</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">04 / 15</span><span class="skill-card-mark" aria-hidden="true">⚡</span></div><h3>Model Optimization &amp; Inference</h3><ul class="skill-list"><li>TensorRT</li><li>TensorRT Plugins</li><li>TensorRT-LLM</li><li>Triton Inference Server</li><li>ONNX</li><li>ONNX Runtime</li><li>CV-CUDA</li><li>cuDNN</li><li>cuBLAS</li><li>NVML</li><li>Nsight Systems / Compute</li><li>trtexec</li><li>CUDA Streams / Events</li><li>Pinned / Unified Memory</li><li>FP16 / 4-bit Quantization</li><li>ONNX Graph Surgery</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">05 / 15</span><span class="skill-card-mark" aria-hidden="true">👁️</span></div><h3>Computer Vision &amp; Media</h3><ul class="skill-list"><li>OpenCV</li><li>DeepStream</li><li>GStreamer / NVDEC</li><li>FFmpeg</li><li>RTSP / ONVIF</li><li>PaddleOCR</li><li>Anomalib</li><li>SAHI</li><li>ByteTrack</li><li>Object Detection</li><li>Classification</li><li>Segmentation</li><li>Face Detection / Recognition</li><li>Face Keypoints</li><li>Re-ID / Multi-object Tracking</li><li>OCR / ANPR</li><li>Anomaly Detection</li><li>Optical Flow</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">06 / 15</span><span class="skill-card-mark" aria-hidden="true">💬</span></div><h3>NLP &amp; LLM</h3><ul class="skill-list"><li>LLMs / VLMs</li><li>vLLM</li><li>Ollama</li><li>Sentence Transformers</li><li>RAG</li><li>Attention / CNN / RNN / LSTM</li><li>Embeddings &amp; Retrieval</li><li>VLM Fine-tuning</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">07 / 15</span><span class="skill-card-mark" aria-hidden="true">✨</span></div><h3>LLM &amp; VLM Model Families</h3><ul class="skill-list"><li>Gemma</li><li>GLM</li><li>GLM-OCR</li><li>Qwen</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">08 / 15</span><span class="skill-card-mark" aria-hidden="true">📊</span></div><h3>Data Science &amp; Numerical Computing</h3><ul class="skill-list"><li>NumPy</li><li>Pandas</li><li>mAP / F1 Evaluation</li><li>Mixed-Precision Training</li><li>Distributed Data Parallel (DDP)</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">09 / 15</span><span class="skill-card-mark" aria-hidden="true">🌐</span></div><h3>Python Frameworks</h3><ul class="skill-list"><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>AsyncIO</li><li>Multithreading</li><li>Multiprocessing</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">10 / 15</span><span class="skill-card-mark" aria-hidden="true">🗄️</span></div><h3>Databases</h3><ul class="skill-list"><li>Qdrant</li><li>FAISS</li><li>MongoDB</li><li>Redis</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">11 / 15</span><span class="skill-card-mark" aria-hidden="true">📦</span></div><h3>Messaging</h3><ul class="skill-list"><li>RabbitMQ</li><li>Kafka</li><li>Event-driven Architecture</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">12 / 15</span><span class="skill-card-mark" aria-hidden="true">🔧</span></div><h3>CI/CD &amp; Version Control</h3><ul class="skill-list"><li>Git</li><li>pytest</li></ul></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">13 / 15</span><span class="skill-card-mark" aria-hidden="true">💻</span></div><h3>DevOps &amp; Tools</h3><ul class="skill-list"><li>GitHub</li><li>GitHub Actions</li><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>Linux</li><li>CMake</li><li>MLflow</li><li>Weights &amp; Biases</li><li>NVIDIA GPU Operator</li><li>JetPack</li></ul></article><article class="skill-card skill-card--pending"><div class="skill-card-top"><span class="skill-card-num">14 / 15</span><span class="skill-card-mark" aria-hidden="true">☁️</span></div><h3>Cloud Providers</h3><p class="skill-pending">Provider-specific experience to be added.</p></article><article class="skill-card"><div class="skill-card-top"><span class="skill-card-num">15 / 15</span><span class="skill-card-mark" aria-hidden="true">🖥️</span></div><h3>Hardware</h3><ul class="skill-list"><li>Jetson Orin Nano</li><li>Jetson Orin NX</li><li>Jetson AGX Orin</li><li>Jetson AGX Xavier</li><li>Jetson Nano</li><li>NVIDIA RTX GPUs</li><li>Axelera AIPU</li><li>Coral Edge TPU</li><li>Raspberry Pi</li><li>Multi-GPU Systems</li></ul></article></div></section>
-      <section class="contact-section container" id="contact" aria-labelledby="contact-title">
-        <div class="contact-copy"><span class="contact-eyebrow">LET'S BUILD SOMETHING USEFUL</span><h2 id="contact-title">Great AI is built<br>to <em>run in the real world.</em></h2><p>Interested in computer vision, accelerated inference, or production AI engineering? Let's connect.</p></div>
-        <a href="mailto:kevalpandya760@gmail.com" class="contact-button">Get in touch <span aria-hidden="true">↗</span></a>
-      </section>
-    </main>
+    <section class="block" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="title" id="skills-title">Skills</h2>
+        <p class="intro">Tools I use in production, grouped by what they are for.</p>
+        <div class="skills">
+          <div><h3>Inference and optimisation</h3><p>TensorRT, TensorRT plugins, TensorRT-LLM, Triton Inference Server, ONNX, ONNX Runtime, ONNX graph surgery, CV-CUDA, cuDNN, cuBLAS, NVML, Nsight Systems and Compute, trtexec, CUDA streams and events, pinned and unified memory, FP16 and 4-bit quantisation</p></div>
+          <div><h3>Vision and video</h3><p>OpenCV, DeepStream, GStreamer, NVDEC, FFmpeg, RTSP, ONVIF, PaddleOCR, Anomalib, SAHI, ByteTrack, detection, classification, segmentation, face detection and recognition, keypoints, re-identification, multi-object tracking, OCR and ANPR, anomaly detection, optical flow</p></div>
+          <div><h3>Languages</h3><p>Python, C++, CUDA C++, PyCUDA, Bash</p></div>
+          <div><h3>Deep learning frameworks</h3><p>PyTorch, PyTorch Lightning, TensorFlow, Keras, PaddlePaddle, Hugging Face Transformers, Unsloth, Ultralytics</p></div>
+          <div><h3>Model architectures</h3><p>YOLO (v1 to v26), ResNet, MobileNet (V1 to V4), Vision Transformer, SegFormer, Mask2Former, U-Net, V-Net</p></div>
+          <div><h3>Language and vision-language models</h3><p>LLMs and VLMs, VLM fine-tuning, vLLM, Ollama, Sentence Transformers, RAG, embeddings and retrieval, attention, CNN, RNN and LSTM, Gemma, GLM, GLM-OCR, Qwen</p></div>
+          <div><h3>Training and evaluation</h3><p>NumPy, Pandas, mAP and F1 evaluation, mixed-precision training, Distributed Data Parallel, MLflow, Weights &amp; Biases</p></div>
+          <div><h3>Services and data</h3><p>FastAPI, LangChain, LangGraph, asyncio, multithreading, multiprocessing, Qdrant, FAISS, MongoDB, Redis, RabbitMQ, Kafka, event-driven design</p></div>
+          <div><h3>Deployment</h3><p>Docker, Docker Compose, Kubernetes, NVIDIA GPU Operator, JetPack, Linux, CMake, Git, GitHub Actions, pytest</p></div>
+          <div><h3>Hardware</h3><p>Jetson Orin Nano, Orin NX, AGX Orin, AGX Xavier and Nano, NVIDIA RTX GPUs, multi-GPU servers, Axelera AIPU, Coral Edge TPU, Raspberry Pi</p></div>
+        </div>
+      </div>
+    </section>
 
-    <footer class="footer container">
-      <span>© 2026 Keval Pandya</span>
-      <a href="https://www.linkedin.com/in/keval-pandya-ai-ml-engineer" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="https://github.com/Keval-P" target="_blank" rel="noopener noreferrer">Built to keep evolving ↗</a>
-    </footer>
-  </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" class="sr">Contact</h2>
+        <p>Working on computer vision, GPU inference or edge deployment? I'm happy to talk.</p>
+        <a class="mail" href="mailto:kevalpandya760@gmail.com">kevalpandya760@gmail.com</a>
+        <div class="elsewhere">
+          <a href="https://github.com/Keval-P" rel="me">GitHub</a>
+          <a href="https://www.linkedin.com/in/keval-pandya-ai-ml-engineer" rel="me">LinkedIn</a>
+          <a href="https://ai.stackexchange.com/users/78733/keval-pandya" rel="me">AI Stack Exchange</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">© 2026 Keval Pandya, Ahmedabad, India</div>
+  </footer>
+
   <script>
     (function () {
-      var toggle = document.getElementById('theme-toggle');
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (!toggle) return;
-      function sync() {
-        var dark = document.documentElement.dataset.theme === 'dark';
-        toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-        toggle.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
-        toggle.setAttribute('aria-pressed', String(dark));
-        if (meta) meta.setAttribute('content', dark ? '#0f0c0d' : '#fbf9f9');
+      var root = document.documentElement;
+      var fig = document.getElementById('frames');
+      function play() {
+        fig.classList.remove('playing');
+        fig.classList.add('reset');
+        void fig.offsetWidth;
+        fig.classList.remove('reset');
+        fig.classList.add('playing');
       }
-      toggle.addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('portfolio-theme', next); } catch (error) { /* Storage can be disabled. */ }
-        sync();
+      requestAnimationFrame(function () {
+        root.classList.add('ready');
+        setTimeout(play, 650);
       });
-      sync();
-    })();
-  </script>
-  <script>
-    (function () {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var bar = document.createElement('div');
-      bar.className = 'scroll-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(bar);
-      function progress() {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-      }
-      window.addEventListener('scroll', progress, { passive: true });
-      progress();
-      if (reduce || !('IntersectionObserver' in window)) return;
-      document.documentElement.classList.add('js-anim');
-
-      // reveal sections and cards as they enter the viewport, cards in a short stagger
-      var groups = ['.impact-item', '.summary', '.work-heading', '.work-card', '.skills-heading', '.skill-card', '.contact-section'];
-      var items = document.querySelectorAll(groups.join(','));
-      var seen = new Map();
-      items.forEach(function (el) {
-        var n = seen.get(el.parentNode) || 0;
-        seen.set(el.parentNode, n + 1);
-        el.classList.add('reveal');
-        el.style.setProperty('--d', Math.min(n, 5) * 70 + 'ms');
-      });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-          if (e.target.classList.contains('impact-item')) countUp(e.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      items.forEach(function (el) { io.observe(el); });
-
-      // count the headline numbers up from zero
-      function countUp(item) {
-        var value = item.querySelector('.impact-value');
-        if (!value) return;
-        Array.prototype.forEach.call(value.childNodes, function (node) {
-          if (node.nodeType !== 3 || !/^\s*\d+\s*$/.test(node.nodeValue)) return;
-          var target = parseInt(node.nodeValue, 10), start = performance.now(), dur = 1100;
-          (function tick(now) {
-            var t = Math.min((now - start) / dur, 1);
-            node.nodeValue = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
-            if (t < 1) requestAnimationFrame(tick);
-          })(start);
-        });
-      }
+      document.getElementById('replay').addEventListener('click', play);
     })();
   </script>
 </body>
