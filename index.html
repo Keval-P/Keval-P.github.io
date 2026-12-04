@@ -55,7 +55,7 @@
         { "@type": "EducationalOccupationalCredential", "name": "TensorFlow Developer Certificate", "credentialCategory": "certification" },
         { "@type": "EducationalOccupationalCredential", "name": "AI Programming with Python Nanodegree, Udacity", "credentialCategory": "certificate" }
       ],
-      "knowsAbout": ["Computer vision", "GPU inference", "TensorRT", "CUDA", "NVIDIA DeepStream", "NVIDIA Jetson", "ONNX", "PyTorch", "Edge AI", "Vision-language models", "Open source"],
+      "knowsAbout": ["Computer vision", "TensorFlow", "MLflow", "Weights & Biases", "Kubernetes", "GPU inference", "TensorRT", "CUDA", "NVIDIA DeepStream", "NVIDIA Jetson", "ONNX", "PyTorch", "Edge AI", "Vision-language models", "Open source"],
       "sameAs": [
         "https://github.com/Keval-P",
         "https://www.linkedin.com/in/keval-pandya-ai-ml-engineer",
@@ -230,6 +230,24 @@
     .repo li:last-child { margin: 0; }
     .repo time { color: var(--muted); font-size: 0.85rem; margin-left: 0.45rem; white-space: nowrap; }
 
+    .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+    .cert { display: flex; gap: 1.1rem; align-items: center; padding: 1.1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; transition: border-color .25s, transform .25s; }
+    a.cert:hover { border-color: var(--amber); transform: translateY(-2px); color: var(--ink); }
+    .cert img { width: 88px; height: 88px; object-fit: contain; flex: none; }
+    .cert-mark { width: 88px; height: 88px; flex: none; display: grid; place-items: center; border: 2px solid var(--cyan); border-radius: 50%; font-size: 2rem; font-weight: 820; color: var(--cyan); }
+    .cert b { display: block; line-height: 1.3; }
+    .cert small { display: block; color: var(--muted); margin-top: .3rem; font-size: .88rem; }
+    .fact ul.points { margin: .6rem 0 0; padding-left: 1.1rem; max-width: var(--measure); color: #c9d3df; }
+    .fact ul.points li { margin: .35rem 0; }
+    .fact ul.points li::marker { color: var(--cyan); }
+    .minor { padding: 2rem 0 0; border-top: 1px solid var(--rule); }
+    .minor-title { margin: 0 0 1.1rem; font-size: 1.1rem; font-weight: 750; color: var(--muted); }
+    .minor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+    .mini { padding: 1.2rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; transition: border-color .25s, transform .25s; }
+    .mini:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .mini h4 { margin: 0; font-size: 1.05rem; }
+    .mini .mini-result { margin: .4rem 0 .5rem; color: var(--amber); font-weight: 820; font-stretch: 112%; font-size: 1.35rem; }
+    .mini p { margin: 0; color: #c2ccd8; font-size: .95rem; }
     .fact { padding: 1.2rem 0; }
     .fact h3 { margin: 0; font-size: 1.05rem; font-weight: 750; }
     .fact p { margin: 0 0 0.4rem; max-width: var(--measure); }
@@ -287,6 +305,7 @@
       <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#open-source">Open source</a>
+        <a href="#certifications">Certifications</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -301,7 +320,7 @@
           <div>
             <h1 id="name"><span class="line"><span>Keval</span></span><span class="line"><span>Pandya</span></span></h1>
             <p class="role">AI/ML engineer who makes computer vision models run in real time on GPUs and edge devices.</p>
-            <p class="lede">For three years I have shipped production vision systems from Ahmedabad, India: logistics yards, factory safety, face recognition and number plate reading. I take models from PyTorch to TensorRT engines on NVIDIA RTX and Jetson hardware, and send fixes back to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers.</p>
+            <p class="lede">For three years I have shipped 15+ production vision systems from Ahmedabad, India, for ports, logistics yards and industrial sites: container OCR, number plates, face recognition and worker safety. I take models from PyTorch to TensorRT engines on NVIDIA RTX and Jetson, and to INT8 on Axelera AIPU and Coral Edge TPU, and build the high-availability systems around them. I also send fixes back to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers.</p>
             <div class="actions">
               <a class="btn primary" href="mailto:kevalpandya760@gmail.com">Email me</a>
               <a class="btn" href="https://github.com/Keval-P" rel="me">GitHub</a>
@@ -310,7 +329,7 @@
           </div>
           <figure class="feed">
             <canvas id="feed" width="960" height="600" role="img" aria-label="Animated illustration of a gate camera: vehicles are detected and tracked with labelled boxes, a person entering a restricted zone raises an alert, and the frame rate climbs from 24 to 60 FPS."></canvas>
-            <figcaption><span>Illustration of a gate camera pipeline</span><span><b id="fps-cap">60 FPS</b> with TensorRT FP16</span></figcaption>
+            <figcaption><span>Illustration: gate camera with detection, tracking and a safety zone</span><span>Baseline <b>24 FPS</b>, TensorRT <b>60 FPS</b></span></figcaption>
           </figure>
         </div>
 
@@ -325,27 +344,27 @@
           <div class="legend" aria-hidden="true"><span>Before</span><span class="a">After</span></div>
           <ol>
             <li style="--i:0">
-              <div class="name">Gate automation<small>Multi-camera, RTX GPU</small></div>
+              <div class="name">Gate automation<small>System-wide, 10 cameras</small></div>
               <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.4"></div></div>
               <div class="val"><b>24 → 60 FPS</b><span>41.7 → 16.7 ms</span></div>
             </li>
             <li style="--i:1">
-              <div class="name">Yard monitoring<small>Multi-camera, RTX GPU</small></div>
+              <div class="name">Yard monitoring<small>Per camera</small></div>
               <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.2"></div></div>
               <div class="val"><b>2 → 10 FPS</b><span>500 → 100 ms</span></div>
             </li>
             <li style="--i:2">
-              <div class="name">Danger zone monitoring<small>20 cameras on one Jetson Orin Nano</small></div>
+              <div class="name">Danger zone monitoring<small>10 cameras on one Jetson Orin Nano</small></div>
               <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.3"></div></div>
               <div class="val"><b>3 → 10 FPS</b><span>333 → 100 ms</span></div>
             </li>
             <li style="--i:3">
-              <div class="name">Number plate recognition<small>Per camera</small></div>
+              <div class="name">Number plate recognition<small>Per camera, RTX 3050</small></div>
               <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.36"></div></div>
               <div class="val"><b>3–5 → 11 FPS</b><span>about 250 → 91 ms</span></div>
             </li>
             <li style="--i:4">
-              <div class="name">DeepStream counting<small>4 GB Jetson</small></div>
+              <div class="name">DeepStream counting<small>4 GB Jetson Orin Nano</small></div>
               <div class="track" aria-hidden="true"><div class="bar"></div><div class="bar after" style="--f:.47"></div></div>
               <div class="val"><b>7 → 15 FPS</b><span>143 → 67 ms</span></div>
             </li>
@@ -362,21 +381,38 @@
     <section class="block" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <h2 class="title" id="work-title">Work</h2>
-        <p class="intro">Systems I designed and built at WebOccult Technologies, running in production on customer sites.</p>
+        <p class="intro">Systems I designed and built at WebOccult Technologies for ports, logistics yards and industrial sites, all running in production.</p>
 
         <article class="project row">
           <div>
-            <h3>Logistics yard and gate automation</h3>
-            <p class="result"><b>24 → 60 FPS</b><span>System-wide gate throughput</span></p>
-            <ul class="tags"><li>TensorRT</li><li>PyCUDA</li><li>VLM</li><li>RTX and Jetson</li><li>Axelera</li></ul>
+            <h3>Container yard and gate automation</h3>
+            <p class="result"><b>24 → 60 FPS</b><span>Gate throughput across 10 cameras</span></p>
+            <ul class="tags"><li>TensorRT</li><li>PyCUDA</li><li>VLM</li><li>QLoRA</li><li>RTX and Jetson</li><li>Axelera AIPU</li></ul>
           </div>
           <div>
-            <p>A multi-camera gate system that combines vehicle detection, container classification, OCR, damage inspection and metadata extraction with a vision-language model in one pipeline.</p>
+            <p>The full vision system for a container yard and gate on synchronised multi-camera rigs: oriented-box vehicle detection, container detection and classification, container-number OCR, damage inspection and metadata extraction with a vision-language model.</p>
             <ul class="points">
-              <li>Raised throughput from 24 to 60 FPS for gate automation and from 2 to 10 FPS for yard monitoring.</li>
-              <li>FP16 TensorRT engines, PyCUDA pre- and post-processing and Numba, in a multiprocessing design with per-camera isolation, validated against FP32 baselines.</li>
-              <li>Fine-tuned a vision-language model with 4-bit quantisation (Unsloth), lifting end-to-end accuracy from 85% to 95%.</li>
-              <li>Custom-backbone detection and OCR models, with model surgery to run on the Axelera AIPU; deployed across RTX, Jetson and Axelera.</li>
+              <li>Raised gate throughput from 24 to 60 FPS across 10 cameras, and yard monitoring from 4 to 20 FPS across 2 cameras, by converting every model to a batched FP16 TensorRT engine. Each model was checked against its FP32 accuracy before rollout.</li>
+              <li>Wrote PyCUDA kernels for pre- and post-processing and gave each camera its own worker process, so latency stayed flat as cameras were added.</li>
+              <li>Fine-tuned a 4B-parameter VLM with QLoRA (Unsloth) to read container numbers and ISO codes, raising read-and-match accuracy from 85% to 95%; served on-premise with Ollama.</li>
+              <li>Reworked the backbone for edge devices and the Axelera NPU: lighter attention, different convolution types, NPU-supported activations and the model surgery to compile it. Deployed to RTX servers, Jetson (including an AGX Xavier site) and Axelera.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Port gate automation platform</h3>
+            <p class="result"><b>3-node HA</b><span>Losing any one server doesn't stop the gate</span></p>
+            <ul class="tags"><li>Keepalived</li><li>MongoDB</li><li>Qdrant</li><li>Redis</li><li>RabbitMQ</li><li>Axelera AIPU</li></ul>
+          </div>
+          <div>
+            <p>Lead developer and system designer for a port gate platform on a three-server high-availability cluster.</p>
+            <ul class="points">
+              <li>Replication and quorum-based failover for MongoDB, Qdrant, Redis and RabbitMQ, plus disaster recovery for RabbitMQ.</li>
+              <li>Keepalived gives each service its own virtual IP, with VRRP priority and health checks choosing the active node. Edge devices only talk to the virtual IPs, so failover is automatic, and only the active node writes to MongoDB or registers new people.</li>
+              <li>Face recognition and central inference on NVIDIA GPUs with embeddings in Qdrant, all in Docker Compose behind FastAPI with the NVIDIA Container Toolkit.</li>
+              <li>Custom INT8 models on gate-side edge PCs with the Axelera AIPU and GStreamer input, so one edge PC handles several gates.</li>
             </ul>
           </div>
         </article>
@@ -384,14 +420,15 @@
         <article class="project row">
           <div>
             <h3>Danger zone monitoring</h3>
-            <p class="result"><b>5 → 20 cameras</b><span>3 → 10 FPS on a single Jetson Orin Nano</span></p>
-            <ul class="tags"><li>Jetson Orin</li><li>GStreamer</li><li>NVDEC</li><li>PyCUDA</li></ul>
+            <p class="result"><b>5 → 10 cameras</b><span>3 → 10 FPS each on one Jetson Orin Nano</span></p>
+            <ul class="tags"><li>Jetson Orin</li><li>GStreamer</li><li>NVDEC</li><li>CV-CUDA</li><li>PLC</li></ul>
           </div>
           <div>
-            <p>Real-time factory safety monitoring: detection, tracking and polygon restricted zones that stop machinery when a person enters and alert the monitoring portal.</p>
+            <p>A safety system that detects people and objects entering restricted zones around heavy machinery and sends alerts and machine-stop signals to the PLC.</p>
             <ul class="points">
-              <li>Multi-object tracking and intrusion logic that cut false alerts from brief or partly hidden detections.</li>
-              <li>NVDEC, PyCUDA and multiprocessing cut CPU load by 60%, ended GPU starvation and lowered GPU memory from about 7 GB to 3–4 GB.</li>
+              <li>Zone logic on top of multi-object tracking, with dwell and intrusion states that cut false alarms from brief or partly hidden detections.</li>
+              <li>CPU use fell from 6 cores at 75–85% to 3 cores at about 80%, and memory from 6.3–6.8 GB to 3.5–4.1 GB, while doubling the cameras.</li>
+              <li>Replaced OpenCV capture and CPU preprocessing with a GStreamer pipeline (NVDEC decode into NVMM buffers) and CV-CUDA letterboxing, so frames stay in GPU memory from decode to inference.</li>
             </ul>
           </div>
         </article>
@@ -399,15 +436,30 @@
         <article class="project row">
           <div>
             <h3>Multi-camera face recognition</h3>
-            <p class="result"><b>Python → C++</b><span>Lower latency and memory use</span></p>
-            <ul class="tags"><li>ONNX Runtime</li><li>TensorRT</li><li>Qdrant</li><li>FAISS</li><li>C++</li></ul>
+            <p class="result"><b>Python → C++</b><span>Same features, no GIL overhead</span></p>
+            <ul class="tags"><li>ONNX Runtime</li><li>TensorRT</li><li>Qdrant</li><li>FAISS</li><li>DDP</li><li>C++</li></ul>
           </div>
           <div>
-            <p>A recognition pipeline covering face detection, alignment, embedding extraction, vector search and anti-spoofing across many cameras.</p>
+            <p>A production face pipeline (detection, alignment, embeddings, search) with an anti-spoofing step that rejects printed photos and screen replays.</p>
             <ul class="points">
-              <li>Custom-trained detection and recognition models with fewer parameters, tracked with MLflow.</li>
-              <li>Local FAISS and cloud Qdrant matching with cosine similarity and HNSW indexing.</li>
-              <li>Ported from Python to C++ with the ONNX Runtime CUDA provider, native threads and preallocated buffers.</li>
+              <li>Trained custom detection and recognition models with multi-GPU DDP, tracked in MLflow; the new models are more accurate, smaller and faster than the ones they replaced.</li>
+              <li>Two versions: FAISS for on-device matching and Qdrant (HNSW, cosine) for a growing cloud gallery, both with adjustable thresholds and re-enrolment.</li>
+              <li>ONNX Runtime with the TensorRT and CUDA providers, one thread per camera on a shared session, later ported to C++ with preallocated buffers and native threads.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project row">
+          <div>
+            <h3>Multimodal AI chatbot</h3>
+            <p class="result"><b>Local LLM and VLM</b><span>Text, image and voice in several languages</span></p>
+            <ul class="tags"><li>TensorRT-LLM</li><li>RAG</li><li>Qdrant</li><li>FastAPI</li><li>Redis</li></ul>
+          </div>
+          <div>
+            <p>A locally hosted chatbot for image and text, text, and voice conversations (speech-to-text, the LLM, then text-to-speech).</p>
+            <ul class="points">
+              <li>Inference sped up with TensorRT-LLM and served through FastAPI, with Redis for session state and caching.</li>
+              <li>Per-user, per-session long-term memory with RAG: past conversations are embedded into Qdrant and retrieved to ground each reply.</li>
             </ul>
           </div>
         </article>
@@ -415,14 +467,15 @@
         <article class="project row">
           <div>
             <h3>Industrial anomaly detection</h3>
-            <p class="result"><b>5 s → 500 ms</b><span>Per frame on Jetson Orin NX</span></p>
-            <ul class="tags"><li>Jetson Orin NX</li><li>Small objects</li><li>Model design</li></ul>
+            <p class="result"><b>5 s → 500 ms</b><span>Per full frame on a Jetson Orin NX (8 GB)</span></p>
+            <ul class="tags"><li>TensorRT</li><li>ONNX surgery</li><li>Jetson Orin NX</li><li>Tiled inference</li></ul>
           </div>
           <div>
-            <p>A custom model for small-object and surface-defect detection on production lines.</p>
+            <p>A detector for tiny surface defects that standard detectors missed, running within the production line's inspection cycle time.</p>
             <ul class="points">
-              <li>Accuracy improved from 78% to 95% through training pipeline changes and detection head modifications.</li>
-              <li>Architecture fitted to an 8 GB Jetson Orin NX while keeping detection accuracy.</li>
+              <li>Added a high-resolution P2 detection head, retuned strides and anchors, and ran inference on 1024×1024 tiles so small defects stay visible.</li>
+              <li>Edited the ONNX graph to rewire the new head and simplify ops, then built an FP16 TensorRT engine: from 5 s per frame in PyTorch FP32 to 500 ms.</li>
+              <li>Accuracy improved from 78% to 95%.</li>
             </ul>
           </div>
         </article>
@@ -430,47 +483,27 @@
         <article class="project row">
           <div>
             <h3>Automatic number plate recognition</h3>
-            <p class="result"><b>70% → 95–98%</b><span>Recognition accuracy</span></p>
-            <ul class="tags"><li>TensorRT</li><li>OCR</li><li>Kubernetes</li><li>KEDA</li><li>RabbitMQ</li></ul>
+            <p class="result"><b>70% → 95–98%</b><span>Read-and-match accuracy, day and night</span></p>
+            <ul class="tags"><li>TensorRT</li><li>OCR</li><li>RTX 3050</li><li>Kubernetes</li><li>RabbitMQ</li></ul>
           </div>
           <div>
-            <p>A two-stage system: plate detection with perspective correction, then a CTC recognition model tuned for regional plate formats and mixed lighting.</p>
+            <p>A two-stage plate reader: plate detection with perspective correction, then a CTC recognition model trained for regional plate formats and mixed lighting.</p>
             <ul class="points">
-              <li>Retrained on hard cases (motion blur, night glare, skewed plates) and added confidence-weighted voting across the frames of each vehicle track.</li>
-              <li>Raised throughput from 3–5 to 11 FPS per camera with TensorRT engines and batched recognition.</li>
-              <li>Kubernetes workers autoscaled by KEDA and HPA on RabbitMQ queue depth, with automatic recovery of unhealthy pods.</li>
+              <li>Retrained on hard cases (motion blur, night glare, skewed plates) and voted across frames for each vehicle.</li>
+              <li>Raised throughput from 3–5 to 11 FPS per camera on an RTX 3050 (6 GB) with TensorRT, batched recognition and one worker process per camera.</li>
+              <li>Kubernetes workers autoscaled by KEDA and HPA on RabbitMQ queue depth.</li>
             </ul>
           </div>
         </article>
 
-        <article class="project row">
-          <div>
-            <h3>Object detection and counting</h3>
-            <p class="result"><b>7 → 15 FPS</b><span>On a 4 GB NVIDIA Jetson</span></p>
-            <ul class="tags"><li>DeepStream</li><li>Jetson</li><li>Tracking</li></ul>
+        <div class="minor">
+          <h3 class="minor-title">Smaller projects</h3>
+          <div class="minor-grid">
+            <article class="mini"><h4>Object detection and counting</h4><p class="mini-result">7 → 15 FPS</p><p>DeepStream pipeline with tracking and line-crossing counts on a 4 GB Jetson Orin Nano. FP16 engines doubled throughput to the camera's maximum frame rate.</p></article>
+            <article class="mini"><h4>Person detection on Coral Edge TPU</h4><p class="mini-result">Full INT8</p><p>A custom person detector converted to INT8 TFLite for the Edge TPU on a Raspberry Pi 5, with accuracy in line with FP32 and real-time speed.</p></article>
+            <article class="mini"><h4>Digital twin monitoring</h4><p class="mini-result">Live floor map</p><p>Live positions of people on a facility map using face recognition, cross-camera re-identification and homography, with Kafka carrying events between nodes.</p></article>
           </div>
-          <div>
-            <p>A multi-camera DeepStream pipeline built on nvstreammux, nvinfer and nvtracker, counting objects by tracking ID and line crossing.</p>
-            <ul class="points">
-              <li>Multi-stream inference sped up with batching and FP16 TensorRT engines.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project row">
-          <div>
-            <h3>Digital twin monitoring</h3>
-            <p class="result"><b>Live floor map</b><span>People tracked across cameras</span></p>
-            <ul class="tags"><li>CUDA</li><li>Re-ID</li><li>Face recognition</li><li>Homography</li></ul>
-          </div>
-          <div>
-            <p>A multi-camera digital twin that shows where people are on a facility floor map in real time.</p>
-            <ul class="points">
-              <li>Person detection, face recognition and re-identification across cameras.</li>
-              <li>Image boxes mapped to floor coordinates through per-camera homography calibration and custom cross-camera matching.</li>
-            </ul>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -526,23 +559,42 @@
       </div>
     </section>
 
+    <section class="block" id="certifications" aria-labelledby="cert-title">
+      <div class="wrap">
+        <h2 class="title" id="cert-title">Certifications</h2>
+        <p class="intro">Verified credentials. Select a badge to check it with the issuer.</p>
+        <div class="certs">
+          <a class="cert" href="https://www.credly.com/badges/6a30cfb1-a8ab-4850-bcd2-903a5593a426/public_url" rel="noopener">
+            <img src="https://images.credly.com/images/01c81db8-c1f5-41f6-b0f8-ac22442f8fa1/image.png" alt="NVIDIA-Certified Associate: Generative AI LLMs badge" width="132" height="132" loading="lazy" />
+            <span><b>NVIDIA-Certified Associate: Generative AI and LLMs</b><small>NVIDIA, NCA-GENL. Valid 2026 to 2028. Verify on Credly</small></span>
+          </a>
+          <a class="cert" href="https://www.credential.net/930fa977-7ed2-475b-93ef-2c442c490d01" rel="noopener">
+            <img src="tensorflow-developer-certificate.png" alt="TensorFlow Developer Certificate badge" width="132" height="132" loading="lazy" />
+            <span><b>TensorFlow Developer Certificate</b><small>TensorFlow. Valid 2024 to 2027. Verify on Credential.net</small></span>
+          </a>
+          <div class="cert">
+            <span class="cert-mark" aria-hidden="true">U</span>
+            <span><b>AI Programming with Python Nanodegree</b><small>Udacity, 2022</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="experience" aria-labelledby="exp-title">
       <div class="wrap">
         <h2 class="title" id="exp-title">Experience</h2>
-        <p class="intro">Where I work, what I studied and the certificates I hold.</p>
+        <p class="intro">Where I work, what I studied and where I help others.</p>
         <div class="fact row">
           <h3>AI/ML Engineer</h3>
           <div>
             <p><strong>WebOccult Technologies Pvt. Ltd.</strong>, Ahmedabad. November 2023 to present.</p>
-            <p class="sub">Built and deployed 15+ AI systems for industrial automation, logistics, safety monitoring and face recognition. Received The Visionary award in March 2026.</p>
-          </div>
-        </div>
-        <div class="fact row">
-          <h3>Certifications</h3>
-          <div>
-            <p>NVIDIA-Certified Associate: Generative AI and LLMs (NCA-GENL), 2026</p>
-            <p>TensorFlow Developer Certificate, 2024</p>
-            <p>AI Programming with Python Nanodegree, Udacity, 2022</p>
+            <p class="sub">Shipped 15+ production AI systems for ports, logistics yards and industrial sites. Received The Visionary award in March 2026.</p>
+            <ul class="points">
+              <li>Build and deploy vision and edge AI models end to end: PyTorch training, ONNX conversion to TensorRT or NPU formats, and rollout on RTX GPUs, Jetson, Axelera AIPU and Raspberry Pi with Coral.</li>
+              <li>Design deployments for port and industrial sites with Docker Compose, including a 3-node high-availability cluster (MongoDB, Qdrant, Redis, RabbitMQ) with Keepalived failover.</li>
+              <li>Profile first with Nsight and trtexec, then fix the real bottleneck: GPU video decode and preprocessing, ONNX graph edits, FP16 TensorRT engines or INT8 for NPUs, always checked against the FP32 baseline.</li>
+              <li>Fine-tune VLMs with QLoRA, serve LLMs with TensorRT-LLM and Ollama, and build RAG and face search services on Qdrant and FAISS.</li>
+            </ul>
           </div>
         </div>
         <div class="fact row">
@@ -553,6 +605,10 @@
           <h3>Community</h3>
           <div><p>Ranked 10th by reputation on <a href="https://ai.stackexchange.com/users/78733/keval-pandya" rel="me">Artificial Intelligence Stack Exchange</a> in 2024.</p></div>
         </div>
+        <div class="fact row">
+          <h3>Languages</h3>
+          <div><p>English, Gujarati, Hindi</p></div>
+        </div>
       </div>
     </section>
 
@@ -561,16 +617,18 @@
         <h2 class="title" id="skills-title">Skills</h2>
         <p class="intro">Tools I use in production, grouped by what they are for.</p>
         <div class="skills">
-          <div><h3>Inference and optimisation</h3><p>TensorRT, TensorRT plugins, TensorRT-LLM, Triton Inference Server, ONNX, ONNX Runtime, ONNX graph surgery, CV-CUDA, cuDNN, cuBLAS, NVML, Nsight Systems and Compute, trtexec, CUDA streams and events, pinned and unified memory, FP16 and 4-bit quantisation</p></div>
-          <div><h3>Vision and video</h3><p>OpenCV, DeepStream, GStreamer, NVDEC, FFmpeg, RTSP, ONVIF, PaddleOCR, Anomalib, SAHI, ByteTrack, detection, classification, segmentation, face detection and recognition, keypoints, re-identification, multi-object tracking, OCR and ANPR, anomaly detection, optical flow</p></div>
-          <div><h3>Languages</h3><p>Python, C++, CUDA C++, PyCUDA, Bash</p></div>
-          <div><h3>Deep learning frameworks</h3><p>PyTorch, PyTorch Lightning, TensorFlow, Keras, PaddlePaddle, Hugging Face Transformers, Unsloth, Ultralytics</p></div>
-          <div><h3>Model architectures</h3><p>YOLO (v1 to v26), ResNet, MobileNet (V1 to V4), Vision Transformer, SegFormer, Mask2Former, U-Net, V-Net</p></div>
-          <div><h3>Language and vision-language models</h3><p>LLMs and VLMs, VLM fine-tuning, vLLM, Ollama, Sentence Transformers, RAG, embeddings and retrieval, attention, CNN, RNN and LSTM, Gemma, GLM, GLM-OCR, Qwen</p></div>
-          <div><h3>Training and evaluation</h3><p>NumPy, Pandas, mAP and F1 evaluation, mixed-precision training, Distributed Data Parallel, MLflow, Weights &amp; Biases</p></div>
-          <div><h3>Services and data</h3><p>FastAPI, LangChain, LangGraph, asyncio, multithreading, multiprocessing, Qdrant, FAISS, MongoDB, Redis, RabbitMQ, Kafka, event-driven design</p></div>
-          <div><h3>Deployment</h3><p>Docker, Docker Compose, Kubernetes, NVIDIA GPU Operator, JetPack, Linux, CMake, Git, GitHub Actions, pytest</p></div>
-          <div><h3>Hardware</h3><p>Jetson Orin Nano, Orin NX, AGX Orin, AGX Xavier and Nano, NVIDIA RTX GPUs, multi-GPU servers, Axelera AIPU, Coral Edge TPU, Raspberry Pi</p></div>
+          <div><h3>Inference and optimisation</h3><p>TensorRT, TensorRT plugins, TensorRT-LLM, Triton Inference Server, ONNX, ONNX Runtime, ONNX graph surgery, CUDA, PyCUDA, CV-CUDA, cuDNN, cuBLAS, CuPy, Numba, NVML, Nsight Systems, Nsight Compute, trtexec, CUDA streams and events, pinned and unified memory, NVIDIA Container Toolkit, FP16, INT8 and 4-bit quantisation, QLoRA, model surgery, tiled inference</p></div>
+          <div><h3>Vision and video</h3><p>OpenCV, Pillow, DeepStream, GStreamer, NVDEC, FFmpeg, RTSP, ONVIF, YOLO, Ultralytics, PaddleOCR, Anomalib, SAHI, ByteTrack, object detection, oriented boxes (OBB), classification, segmentation, object tracking, re-identification, face detection and recognition, anti-spoofing, keypoints, homography, image processing, OCR and ANPR, anomaly detection, optical flow</p></div>
+          <div><h3>Languages</h3><p>Python, C, C++, CUDA C++, Bash, SQL, data structures and algorithms</p></div>
+          <div><h3>Deep learning frameworks</h3><p>PyTorch, PyTorch Lightning, TensorFlow, TensorFlow Lite, Keras, PaddlePaddle, DeepSpeed, Hugging Face Transformers, Unsloth</p></div>
+          <div><h3>Model architectures</h3><p>YOLO (v1 to v26), ResNet, MobileNet (V1 to V4), Vision Transformer, SegFormer, Mask2Former, U-Net, V-Net, CNN, RNN, LSTM, attention</p></div>
+          <div><h3>Language and vision-language models</h3><p>LLMs and VLMs, VLM fine-tuning, vLLM, Ollama, Hugging Face, Sentence Transformers, RAG, LangChain, LangGraph, NLTK, NLP, speech-to-text, text-to-speech, embeddings and retrieval, Gemma, GLM, GLM-OCR, Qwen</p></div>
+          <div><h3>Data and training</h3><p>NumPy, Pandas, scikit-learn, Matplotlib, mAP and F1 evaluation, mixed-precision training, Distributed Data Parallel, MLflow, Weights &amp; Biases</p></div>
+          <div><h3>Services and APIs</h3><p>FastAPI, Flask, Streamlit, asyncio, multithreading, multiprocessing, RabbitMQ, Kafka, event-driven design</p></div>
+          <div><h3>Databases and vector search</h3><p>Qdrant, FAISS, MongoDB, Redis, SQLite</p></div>
+          <div><h3>Deployment and DevOps</h3><p>High availability, Keepalived (VRRP), system design, Docker, Docker Compose, Kubernetes, KEDA, NVIDIA GPU Operator, JetPack, Linux, CMake, Git, GitHub, GitHub Actions, pytest</p></div>
+          <div><h3>Cloud</h3><p>AWS, Google Cloud, Paperspace</p></div>
+          <div><h3>Hardware</h3><p>NVIDIA Jetson Orin Nano, Orin NX and AGX Orin, Jetson Xavier NX and AGX Xavier, Jetson Nano, NVIDIA RTX and data-centre GPUs, multi-GPU servers, Axelera AIPU, Coral Edge TPU, Sony IMX500, Raspberry Pi</p></div>
         </div>
       </div>
     </section>
@@ -599,162 +657,278 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasIO = 'IntersectionObserver' in window;
 
-    /* ---------- Hero camera feed ---------- */
+    /* ---------- Hero camera feed: a 3D gate scene with detector overlays ---------- */
     var cv = document.getElementById('feed');
     var ctx = cv.getContext('2d');
     var W = 960, H = 600;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
     var AMBER = '#f5b841', CYAN = '#4cc9e6', RED = '#ff6b6b';
-    var VP = { x: 560, y: 170 };
-    var zone = [[700, 330], [860, 330], [960, 470], [960, 560], [760, 560]];
+    var CAM = { f: 900, h: 5, cx: 470, hy: 150 }; // focal length, camera height (m), principal point, horizon
+    var FONT = 'Archivo, system-ui, sans-serif';
 
-    function lerp(a, b, t) { return a + (b - a) * t; }
-    function road(t) { // depth 0 (far) .. 1 (near)
-      var e = Math.pow(t, 1.7);
-      return { y: lerp(VP.y + 8, H + 40, e), cx: lerp(VP.x - 10, 470, e), half: lerp(34, 430, e) };
+    function P(x, y, z) { return [CAM.cx + CAM.f * x / z, CAM.hy + CAM.f * (CAM.h - y) / z]; }
+    function poly(pts, fill, stroke, lw) {
+      ctx.beginPath(); pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
     }
-    function inZone(x, y) {
-      var c = false;
-      for (var i = 0, j = zone.length - 1; i < zone.length; j = i++) {
-        var xi = zone[i][0], yi = zone[i][1], xj = zone[j][0], yj = zone[j][1];
-        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
+    function shade(hex, k) {
+      var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+      return 'rgb(' + [r, g, b].map(function (v) { return Math.max(0, Math.min(255, Math.round(v * k))); }).join(',') + ')';
+    }
+    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
+
+    /* A cuboid: centre x, near face at z, size w (x) h (y) l (z). Returns its screen bounding box. */
+    function cuboid(x, z, w, h, l, col, opts) {
+      opts = opts || {};
+      var x0 = x - w / 2, x1 = x + w / 2, z1 = z + l;
+      var fbl = P(x0, 0, z), fbr = P(x1, 0, z), ftl = P(x0, h, z), ftr = P(x1, h, z);
+      var bbl = P(x0, 0, z1), bbr = P(x1, 0, z1), btl = P(x0, h, z1), btr = P(x1, h, z1);
+      // soft ground shadow
+      poly([P(x0 - .2, 0, z - .2), P(x1 + .2, 0, z - .2), P(x1 + .2, 0, z1 + .2), P(x0 - .2, 0, z1 + .2)], 'rgba(0,0,0,.35)');
+      var edge = 'rgba(200,225,245,.16)';
+      if (x > 0) poly([fbl, bbl, btl, ftl], shade(col, .62), edge); else poly([fbr, bbr, btr, ftr], shade(col, .62), edge);
+      poly([ftl, ftr, btr, btl], shade(col, 1.18), edge);
+      poly([fbl, fbr, ftr, ftl], col, edge);
+      if (opts.ribs) { // container corrugation on the front face
+        ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+        for (var k = 1; k < 9; k++) { var a = P(x0 + w * k / 9, .1, z), b = P(x0 + w * k / 9, h - .1, z); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
       }
-      return c;
-    }
-
-    var nextId = 11, cars = [];
-    function spawn(lane, t) {
-      var truck = Math.random() < 0.45;
-      cars.push({ id: nextId++, lane: lane, t: t, v: lane === 0 ? 0.075 + Math.random() * 0.03 : -(0.06 + Math.random() * 0.025),
-        truck: truck, conf: (0.88 + Math.random() * 0.11).toFixed(2), hue: truck ? ['#3a5a8c', '#8c3a3a', '#2f6b55'][nextId % 3] : ['#c9ced6', '#5a6472', '#b38a3e'][nextId % 3] });
-    }
-    spawn(0, 0.15); spawn(0, 0.62); spawn(1, 0.85); spawn(1, 0.35);
-    var person = { x: 1010, y: 470, dir: -1, id: 7 };
-    var frame = 0, fpsShown = 24, start = null, alertT = 0;
-
-    var grain = document.createElement('canvas'); grain.width = W; grain.height = H;
-    (function () { var g = grain.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.018)'; for (var y = 0; y < H; y += 3) g.fillRect(0, y, W, 1); })();
-
-    function drawScene(now) {
-      var sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#0d1622'); sky.addColorStop(0.3, '#121e2e'); sky.addColorStop(1, '#0a111b');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      // distant yard: container stacks
-      var stacks = [[40, 70, '#2a3f5f'], [130, 95, '#4a2f35'], [230, 60, '#2e4a3c'], [760, 80, '#3a3550'], [850, 110, '#2a3f5f']];
-      stacks.forEach(function (s) { ctx.fillStyle = s[2]; ctx.fillRect(s[0], VP.y - s[1] + 10, 88, s[1]); ctx.fillStyle = 'rgba(255,255,255,0.05)';
-        for (var k = 0; k < s[1]; k += 22) ctx.fillRect(s[0], VP.y - s[1] + 10 + k, 88, 2); });
-      // ground
-      ctx.fillStyle = '#0f1925'; ctx.fillRect(0, VP.y + 8, W, H);
-      var f = road(0), n = road(1);
-      ctx.fillStyle = '#18222f';
-      ctx.beginPath(); ctx.moveTo(f.cx - f.half, f.y); ctx.lineTo(f.cx + f.half, f.y); ctx.lineTo(n.cx + n.half, n.y); ctx.lineTo(n.cx - n.half, n.y); ctx.fill();
-      // lane markings, scrolling
-      ctx.strokeStyle = 'rgba(233,238,245,0.35)'; ctx.lineWidth = 2;
-      var off = reduce ? 0 : (now / 1000 * 0.35) % 0.1;
-      for (var d = -0.1; d < 1; d += 0.1) {
-        var a = road(Math.max(0, d + off)), b = road(Math.min(1, d + off + 0.045));
-        ctx.lineWidth = lerp(1, 6, d + off); ctx.beginPath(); ctx.moveTo(a.cx, a.y); ctx.lineTo(b.cx, b.y); ctx.stroke();
+      if (opts.glass) poly([P(x0 + w * .12, h * .55, z - .01), P(x1 - w * .12, h * .55, z - .01), P(x1 - w * .18, h * .9, z - .01), P(x0 + w * .18, h * .9, z - .01)], 'rgba(150,200,235,.28)');
+      if (opts.lights) {
+        var lc = opts.lights, r = Math.max(1.5, CAM.f * .13 / z);
+        [x0 + w * .14, x1 - w * .14].forEach(function (lx) {
+          var p = P(lx, h * .28, z - .01), g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5);
+          g.addColorStop(0, lc); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r * 5, 0, 7); ctx.fill();
+          ctx.fillStyle = '#fff8e0'; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill();
+        });
       }
-      ctx.strokeStyle = 'rgba(233,238,245,0.18)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(f.cx - f.half, f.y); ctx.lineTo(n.cx - n.half, n.y); ctx.moveTo(f.cx + f.half, f.y); ctx.lineTo(n.cx + n.half, n.y); ctx.stroke();
-      // gate posts and boom
-      var g = road(0.42);
-      ctx.fillStyle = '#2b394c';
-      ctx.fillRect(g.cx - g.half - 18, g.y - 120, 12, 120); ctx.fillRect(g.cx + g.half + 6, g.y - 120, 12, 120);
-      ctx.fillRect(g.cx - g.half - 18, g.y - 128, g.half * 2 + 36, 12);
-      ctx.fillStyle = 'rgba(245,184,65,0.75)'; ctx.font = '700 11px Archivo, sans-serif'; ctx.fillText('GATE 2', g.cx - 18, g.y - 118);
-      // restricted zone
-      var alerting = inZone(person.x, person.y);
-      ctx.save(); ctx.setLineDash([10, 7]); ctx.lineWidth = 2;
-      ctx.strokeStyle = alerting ? RED : 'rgba(255,107,107,0.55)';
-      ctx.fillStyle = alerting ? 'rgba(255,107,107,0.16)' : 'rgba(255,107,107,0.06)';
-      ctx.beginPath(); zone.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = 'rgba(255,107,107,0.85)'; ctx.font = '600 12px Archivo, sans-serif'; ctx.fillText('Restricted zone', 712, 350);
-      return alerting;
+      var xs = [fbl, fbr, ftl, ftr, bbl, bbr, btl, btr];
+      var minx = Math.min.apply(0, xs.map(function (p) { return p[0]; })), maxx = Math.max.apply(0, xs.map(function (p) { return p[0]; }));
+      var miny = Math.min.apply(0, xs.map(function (p) { return p[1]; })), maxy = Math.max.apply(0, xs.map(function (p) { return p[1]; }));
+      return [minx, miny, maxx, maxy];
     }
 
-    function label(x, y, text, color) {
-      ctx.font = '700 13px Archivo, sans-serif';
-      var w = ctx.measureText(text).width + 12;
-      ctx.fillStyle = color; ctx.fillRect(x - 1, y - 20, w, 20);
-      ctx.fillStyle = '#10141b'; ctx.fillText(text, x + 5, y - 6);
+    /* Detector overlay: corner brackets that snap in, a faint full box and a label chip. */
+    function detection(b, text, col, age) {
+      var k = ease(age / 0.35), pad = 4 + (1 - k) * 14;
+      var x0 = b[0] - pad, y0 = b[1] - pad, x1 = b[2] + pad, y1 = b[3] + pad, w = x1 - x0, h = y1 - y0;
+      var c = Math.max(8, Math.min(w, h) * .22);
+      ctx.globalAlpha = k;
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.globalAlpha = .35 * k; ctx.strokeRect(x0, y0, w, h);
+      ctx.globalAlpha = k; ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.moveTo(x0, y0 + c); ctx.lineTo(x0, y0); ctx.lineTo(x0 + c, y0);
+      ctx.moveTo(x1 - c, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + c);
+      ctx.moveTo(x1, y1 - c); ctx.lineTo(x1, y1); ctx.lineTo(x1 - c, y1);
+      ctx.moveTo(x0 + c, y1); ctx.lineTo(x0, y1); ctx.lineTo(x0, y1 - c); ctx.stroke();
+      if (w > 34) {
+        ctx.font = '700 12px ' + FONT; var tw = ctx.measureText(text).width + 12;
+        ctx.fillStyle = col; ctx.fillRect(x0, y0 - 19, tw, 17);
+        ctx.fillStyle = '#0c1118'; ctx.fillText(text, x0 + 6, y0 - 6);
+      }
+      ctx.globalAlpha = 1;
     }
 
-    function drawCar(c) {
-      var r = road(c.t), lane = c.lane === 0 ? -0.45 : 0.45;
-      var x = r.cx + lane * r.half, w = r.half * (c.truck ? 0.78 : 0.62), h = w * (c.truck ? 0.95 : 0.62);
-      var y = r.y - h;
-      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(x - w / 2 + 3, r.y - 4, w, 6);
-      ctx.fillStyle = c.hue; ctx.fillRect(x - w / 2, y, w, h);
-      if (c.truck) { ctx.fillStyle = 'rgba(255,255,255,0.08)'; for (var k = 1; k < 6; k++) ctx.fillRect(x - w / 2 + k * w / 6, y + 3, 2, h * 0.62); }
-      ctx.fillStyle = 'rgba(160,200,230,0.35)'; ctx.fillRect(x - w * 0.36, y + h * (c.truck ? 0.68 : 0.12), w * 0.72, h * (c.truck ? 0.14 : 0.34));
-      ctx.fillStyle = c.lane === 0 ? '#ffe9a8' : '#ff5a5a';
-      ctx.fillRect(x - w * 0.44, y + h * 0.82, w * 0.12, h * 0.08); ctx.fillRect(x + w * 0.32, y + h * 0.82, w * 0.12, h * 0.08);
-      var pad = Math.max(3, w * 0.04);
-      ctx.strokeStyle = AMBER; ctx.lineWidth = 2; ctx.strokeRect(x - w / 2 - pad, y - pad, w + pad * 2, h + pad * 2);
-      if (w > 40) label(x - w / 2 - pad, y - pad, (c.truck ? 'truck ' : 'car ') + c.conf + '  #' + c.id, AMBER);
+    /* Static scenery drawn once */
+    var bg = document.createElement('canvas'); bg.width = W * dpr; bg.height = H * dpr;
+    function paintBackground() {
+      var main = ctx; ctx = bg.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var sky = ctx.createLinearGradient(0, 0, 0, CAM.hy + 40);
+      sky.addColorStop(0, '#0a121d'); sky.addColorStop(1, '#16263a');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, CAM.hy + 2);
+      var gr = ctx.createLinearGradient(0, CAM.hy, 0, H);
+      gr.addColorStop(0, '#132132'); gr.addColorStop(1, '#0b131e');
+      ctx.fillStyle = gr; ctx.fillRect(0, CAM.hy, W, H - CAM.hy);
+      // yard floodlights
+      [[120, 40], [820, 34]].forEach(function (l) {
+        var g = ctx.createRadialGradient(l[0], l[1], 0, l[0], l[1], 180); g.addColorStop(0, 'rgba(255,214,150,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(l[0] - 180, 0, 360, 240);
+        ctx.fillStyle = '#ffe2a8'; ctx.fillRect(l[0] - 8, l[1], 16, 4);
+      });
+      // ground grid
+      ctx.lineWidth = 1;
+      for (var gx = -40; gx <= 40; gx += 4) { var a = P(gx, 0, 6), b = P(gx, 0, 200); ctx.strokeStyle = 'rgba(76,201,230,.05)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      for (var gz = 8; gz < 200; gz *= 1.18) { var c = P(-60, 0, gz), d = P(60, 0, gz); ctx.strokeStyle = 'rgba(76,201,230,.05)'; ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke(); }
+      // road and markings
+      poly([P(-7.5, 0, 6), P(7.5, 0, 6), P(7.5, 0, 220), P(-7.5, 0, 220)], '#1a2533');
+      ctx.strokeStyle = 'rgba(233,238,245,.28)'; ctx.lineWidth = 2;
+      [-7.5, 7.5].forEach(function (ex) { var a = P(ex, 0, 6), b = P(ex, 0, 220); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+      for (var dz = 6; dz < 200; dz += 9) poly([P(-.12, 0, dz), P(.12, 0, dz), P(.12, 0, dz + 4), P(-.12, 0, dz + 4)], 'rgba(233,238,245,.45)');
+      // stop line at the gate
+      poly([P(-7.5, 0, 25), P(0, 0, 25), P(0, 0, 25.6), P(-7.5, 0, 25.6)], 'rgba(233,238,245,.5)');
+      // container stacks in the yard
+      [[-24, 70, '#2c4466'], [-24, 84, '#5a3438'], [-18, 100, '#2e5243'], [21, 66, '#3d3a5c'], [21, 80, '#2c4466'], [27, 96, '#6a4a2a']].forEach(function (s) {
+        cuboid(s[0], s[1], 6, 2.6, 12, s[2], { ribs: true }); cuboid(s[0], s[1], 6, 5.2, 12, shade(s[2], 1.1), { ribs: true });
+      });
+      ctx = main;
     }
 
-    function drawPerson(alerting) {
-      var x = person.x, y = person.y, s = 1.05;
-      ctx.fillStyle = '#d8dee8';
-      ctx.beginPath(); ctx.arc(x, y - 58 * s, 7 * s, 0, 7); ctx.fill();
-      ctx.fillRect(x - 7 * s, y - 50 * s, 14 * s, 28 * s);
-      var swing = Math.sin(frame / 6) * 5;
-      ctx.fillRect(x - 6 * s + swing * 0.3, y - 22 * s, 5 * s, 22 * s); ctx.fillRect(x + 1 * s - swing * 0.3, y - 22 * s, 5 * s, 22 * s);
-      var col = alerting ? RED : CYAN;
-      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(x - 14, y - 70, 28, 74);
-      label(x - 14, y - 70, 'person #' + person.id, col);
+    var zoneG = [[7.8, 22], [12.5, 22], [12.5, 40], [7.8, 40]];
+    var zone = zoneG.map(function (p) { return P(p[0], 0, p[1]); });
+    function inZone(x, z) { return x > 7.8 && x < 12.5 && z > 22 && z < 40; }
+
+    var nextId = 21, vehicles = [], tracks = {};
+    var palette = ['#3b5f8f', '#8a3d3d', '#2f6f5a', '#6d5a8f', '#9a7434', '#5b6b7d'];
+    function spawn(dir, z) {
+      var truck = Math.random() < .5;
+      vehicles.push({ id: nextId++, dir: dir, x: dir < 0 ? -3.6 : 3.6, z: z, v: (truck ? 7 : 10) + Math.random() * 3, truck: truck,
+        col: palette[nextId % palette.length], conf: .9 + Math.random() * .08, born: -1 });
+    }
+    spawn(-1, 80); spawn(-1, 40); spawn(1, 24); spawn(1, 62);
+    var person = { x: 17, z: 30, dir: -1, id: 7, born: -1 };
+    var boom = 0, start = null, last = null, alertSince = -1;
+    var frameMs = [], fpsNow = 24;
+
+    function drawGate() {
+      // posts and beam on the inbound lane
+      cuboid(-7.9, 26, .5, 4.2, .5, '#2c3b50'); cuboid(-0.3, 26, .5, 4.2, .5, '#2c3b50');
+      var a = P(-8.1, 4.2, 26), b = P(0, 4.2, 26), c = P(0, 4.6, 26), d = P(-8.1, 4.6, 26);
+      poly([a, b, c, d], '#34465e', 'rgba(200,225,245,.18)');
+      ctx.fillStyle = AMBER; ctx.font = '800 ' + Math.round(CAM.f * .55 / 26) + 'px ' + FONT;
+      var t = P(-5.2, 4.25, 26); ctx.fillText('GATE 2', t[0], t[1] - 3);
+      // boom arm rotates up from the right post
+      var piv = P(-0.6, 1.1, 25.8), len = CAM.f * 6.6 / 25.8, ang = Math.PI - boom * (Math.PI / 2.3);
+      ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = '#e9eef5';
+      ctx.beginPath(); ctx.moveTo(piv[0], piv[1]); ctx.lineTo(piv[0] + Math.cos(ang) * len, piv[1] - Math.sin(ang) * len); ctx.stroke();
+      ctx.lineWidth = 7; ctx.strokeStyle = RED; ctx.setLineDash([10, 12]);
+      ctx.beginPath(); ctx.moveTo(piv[0], piv[1]); ctx.lineTo(piv[0] + Math.cos(ang) * len, piv[1] - Math.sin(ang) * len); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineCap = 'butt';
     }
 
-    function hud(alerting, now) {
-      ctx.drawImage(grain, 0, 0, W, H);
-      ctx.fillStyle = 'rgba(10,16,26,0.72)'; ctx.fillRect(16, 16, 196, 30);
-      ctx.fillStyle = '#e9eef5'; ctx.font = '700 14px Archivo, sans-serif'; ctx.fillText('CAM 03   gate in', 28, 36);
-      var d = new Date(), t = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (v) { return (v < 10 ? '0' : '') + v; }).join(':');
-      ctx.fillStyle = 'rgba(10,16,26,0.72)'; ctx.fillRect(W - 150, 16, 134, 30);
-      if (reduce || Math.floor(now / 600) % 2) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(W - 134, 31, 5, 0, 7); ctx.fill(); }
-      ctx.fillStyle = '#e9eef5'; ctx.fillText(t, W - 120, 36);
-      // FPS meter
-      ctx.fillStyle = 'rgba(10,16,26,0.8)'; ctx.fillRect(16, H - 92, 236, 76);
-      ctx.fillStyle = AMBER; ctx.font = '800 40px Archivo, sans-serif'; ctx.fillText(Math.round(fpsShown) + ' FPS', 30, H - 46);
-      ctx.fillStyle = '#93a3b8'; ctx.font = '500 13px Archivo, sans-serif'; ctx.fillText((1000 / fpsShown).toFixed(1) + ' ms per frame   TensorRT FP16', 30, H - 26);
-      ctx.fillStyle = 'rgba(10,16,26,0.8)'; ctx.fillRect(W - 170, H - 50, 154, 34);
-      ctx.fillStyle = '#e9eef5'; ctx.font = '600 13px Archivo, sans-serif'; ctx.fillText('Tracks: ' + (cars.filter(function (c) { return c.t > 0.08 && c.t < 1; }).length + 1), W - 156, H - 28);
+    function drawPerson(t, alerting) {
+      var s = CAM.f / person.z, base = P(person.x, 0, person.z), x = base[0], y = base[1];
+      var step = Math.sin(t * 7) * .32;
+      ctx.strokeStyle = '#dfe6ef'; ctx.lineCap = 'round';
+      ctx.lineWidth = .24 * s; ctx.beginPath();
+      ctx.moveTo(x, y - .95 * s); ctx.lineTo(x + step * s * .5, y);
+      ctx.moveTo(x, y - .95 * s); ctx.lineTo(x - step * s * .5, y); ctx.stroke();
+      ctx.lineWidth = .34 * s; ctx.beginPath(); ctx.moveTo(x, y - .95 * s); ctx.lineTo(x, y - 1.45 * s); ctx.stroke();
+      ctx.lineWidth = .16 * s; ctx.beginPath();
+      ctx.moveTo(x, y - 1.4 * s); ctx.lineTo(x - step * s * .45, y - .95 * s);
+      ctx.moveTo(x, y - 1.4 * s); ctx.lineTo(x + step * s * .45, y - .95 * s); ctx.stroke();
+      ctx.fillStyle = '#f5b841'; ctx.beginPath(); ctx.arc(x, y - 1.66 * s, .17 * s, 0, 7); ctx.fill(); // hard hat
+      ctx.lineCap = 'butt';
+      if (person.born < 0) person.born = t;
+      detection([x - .42 * s, y - 1.86 * s, x + .42 * s, y + .04 * s], 'person ' + (alerting ? '0.97' : '0.95') + '  #' + person.id, alerting ? RED : CYAN, t - person.born);
+    }
+
+    function hud(t, alerting) {
+      ctx.font = '700 13px ' + FONT;
+      ctx.fillStyle = 'rgba(8,13,21,.72)'; ctx.fillRect(16, 16, 172, 28);
+      ctx.fillStyle = '#e9eef5'; ctx.fillText('CAM 03   Gate 2 inbound', 26, 35);
+      var d = new Date(), ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (v) { return (v < 10 ? '0' : '') + v; }).join(':');
+      ctx.fillStyle = 'rgba(8,13,21,.72)'; ctx.fillRect(W - 128, 16, 112, 28);
+      ctx.fillStyle = RED; ctx.globalAlpha = .55 + .45 * Math.sin(t * 4); ctx.beginPath(); ctx.arc(W - 112, 30, 5, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = '#e9eef5'; ctx.fillText(ts, W - 98, 35);
+
+      // FPS panel with a frame-time sparkline: 41.7 ms until the TensorRT engine takes over, then 16.7 ms
+      var px = 16, py = H - 104, pw = 270, ph = 88;
+      ctx.fillStyle = 'rgba(8,13,21,.8)'; ctx.fillRect(px, py, pw, ph);
+      ctx.fillStyle = AMBER; ctx.font = '800 34px ' + FONT; ctx.fillText(Math.round(fpsNow) + ' FPS', px + 14, py + 40);
+      ctx.fillStyle = '#93a3b8'; ctx.font = '600 12px ' + FONT;
+      ctx.fillText((1000 / fpsNow).toFixed(1) + ' ms per frame', px + 14, py + 60);
+      ctx.fillStyle = fpsNow > 50 ? '#3fb950' : '#93a3b8';
+      ctx.fillText(fpsNow > 50 ? 'TensorRT FP16 engine' : 'PyTorch FP32 baseline', px + 14, py + 77);
+      var sx = px + 150, sw = 106, sy = py + 14, sh = 58;
+      ctx.strokeStyle = 'rgba(147,163,184,.25)'; ctx.lineWidth = 1; ctx.strokeRect(sx, sy, sw, sh);
+      ctx.beginPath(); frameMs.forEach(function (m, i) { var X = sx + i * sw / 59, Y = sy + sh - (m / 45) * sh; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+      ctx.strokeStyle = CYAN; ctx.lineWidth = 1.6; ctx.stroke();
+
+      var live = vehicles.filter(function (v) { return v.z > 9 && v.z < 120; }).length + 1;
+      ctx.fillStyle = 'rgba(8,13,21,.8)'; ctx.fillRect(W - 128, H - 46, 112, 30);
+      ctx.fillStyle = '#e9eef5'; ctx.font = '700 13px ' + FONT; ctx.fillText('Tracks  ' + live, W - 114, H - 26);
+
       if (alerting) {
-        ctx.fillStyle = RED; ctx.fillRect(W / 2 - 125, 16, 250, 32);
-        ctx.fillStyle = '#1a0b0b'; ctx.font = '800 15px Archivo, sans-serif'; ctx.fillText('ZONE ALERT   machine stopped', W / 2 - 112, 37);
+        var k = ease((t - alertSince) / .3), bw = 286;
+        ctx.globalAlpha = k; ctx.fillStyle = RED; ctx.fillRect(W / 2 - bw / 2, 16 - (1 - k) * 20, bw, 30);
+        ctx.fillStyle = '#1a0b0b'; ctx.font = '800 14px ' + FONT; ctx.fillText('ZONE ALERT   conveyor stopped', W / 2 - bw / 2 + 16, 36 - (1 - k) * 20);
+        ctx.globalAlpha = 1;
       }
+      // vignette and scanlines
+      var v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+      v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+      ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
     }
 
-    var last = null, running = false, visible = true;
+    function render(t, dt) {
+      ctx.drawImage(bg, 0, 0, W, H);
+      var alerting = inZone(person.x, person.z);
+      if (alerting && alertSince < 0) alertSince = t; if (!alerting) alertSince = -1;
+      var pulse = alerting ? .16 + .1 * Math.sin(t * 8) : .07;
+      ctx.setLineDash([9, 7]); poly(zone, 'rgba(255,107,107,' + pulse + ')', alerting ? RED : 'rgba(255,107,107,.6)', 2); ctx.setLineDash([]);
+      var zl = P(8, 0, 39); ctx.fillStyle = 'rgba(255,140,140,.9)'; ctx.font = '700 12px ' + FONT; ctx.fillText('Restricted zone', zl[0], zl[1] - 4);
+
+      // draw far to near so nearer objects overlap
+      var items = vehicles.map(function (v) { return { z: v.z, v: v }; });
+      items.push({ z: person.z, p: true }); items.push({ z: 26.3, g: true });
+      items.sort(function (a, b) { return b.z - a.z; });
+      var boxes = [];
+      items.forEach(function (it) {
+        if (it.g) return drawGate();
+        if (it.p) return drawPerson(t, alerting);
+        var v = it.v, L = v.truck ? 12 : 4.6, Hh = v.truck ? 3.9 : 1.5, Ww = v.truck ? 2.6 : 1.9;
+        var nz = v.dir < 0 ? v.z : v.z, col = v.col;
+        ctx.globalAlpha = Math.max(0, Math.min(1, (v.z - 11) / 6));
+        var b = cuboid(v.x, nz, Ww, Hh, L, col, { ribs: v.truck, glass: !v.truck || false, lights: v.dir < 0 ? 'rgba(255,240,200,.55)' : 'rgba(255,70,70,.55)' });
+        if (v.truck) cuboid(v.x, nz - (v.dir < 0 ? 0 : 0), Ww, 2.4, 2.2, shade(col, .8), { glass: true, lights: v.dir < 0 ? 'rgba(255,240,200,.55)' : 'rgba(255,70,70,.55)' });
+        ctx.globalAlpha = 1;
+        if (v.z < 110 && v.z > 14) { if (v.born < 0) v.born = t; boxes.push([b, v]); }
+      });
+      boxes.forEach(function (bv) {
+        var v = bv[1], tr = tracks[v.id] = tracks[v.id] || [];
+        var cxm = (bv[0][0] + bv[0][2]) / 2, cym = bv[0][3];
+        if (!tr.length || Math.abs(tr[tr.length - 1][1] - cym) > 6) tr.push([cxm, cym]); if (tr.length > 14) tr.shift();
+        tr.forEach(function (p, i) { ctx.fillStyle = 'rgba(76,201,230,' + (i / tr.length * .6) + ')'; ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, 7); ctx.fill(); });
+        var conf = Math.min(.99, v.conf + Math.sin(t * 2 + v.id) * .012).toFixed(2);
+        detection(bv[0], (v.truck ? 'truck ' : 'car ') + conf + '  #' + v.id, AMBER, t - v.born);
+      });
+      hud(t, alerting);
+    }
+
+    function step(t, dt) {
+      vehicles.forEach(function (v) {
+        if (v.dir < 0) { // inbound: slow for the gate, then go when the boom is up
+          var near = v.z > 25.6 && v.z < 34, front = vehicles.some(function (o) { return o !== v && o.dir < 0 && o.z < v.z && v.z - o.z < (o.truck ? 15 : 8); });
+          var target = front ? 0 : (near && boom < .9 ? 2.5 : v.v);
+          v.cur = (v.cur || v.v) + (target - (v.cur || v.v)) * Math.min(1, dt * 2.5);
+          v.z -= v.cur * dt;
+        } else v.z += v.v * dt;
+      });
+      var waiting = vehicles.some(function (v) { return v.dir < 0 && v.z > 24 && v.z < 36; });
+      boom += ((waiting ? 1 : 0) - boom) * Math.min(1, dt * 1.6);
+      vehicles = vehicles.filter(function (v) { var keep = v.z > 11 && v.z < 170; if (!keep) delete tracks[v.id]; return keep; });
+      if (!vehicles.some(function (v) { return v.dir < 0 && v.z > 85; }) && Math.random() < dt * .7) spawn(-1, 150);
+      if (!vehicles.some(function (v) { return v.dir > 0 && v.z < 22; }) && Math.random() < dt * .5) spawn(1, 11.5);
+      person.x += person.dir * 1.3 * dt;
+      if (person.x < 8.6) person.dir = 1;
+      if (person.x > 17.5) { person.dir = -1; person.id++; person.born = -1; }
+      // frame time: baseline for the first 2.2 s, then the optimised engine
+      var target = t < 2.2 ? 41.7 : 16.7, cur = frameMs.length ? frameMs[frameMs.length - 1] : 41.7;
+      var next = cur + (target - cur) * Math.min(1, dt * 3) + (Math.random() - .5) * .35;
+      frameMs.push(next); if (frameMs.length > 60) frameMs.shift();
+      fpsNow = 1000 / Math.max(16.7, next);
+    }
+
+    var running = false, visible = true;
     function tick(now) {
       if (!start) start = now;
-      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now; frame++;
-      var el = (now - start) / 1000;
-      fpsShown = el < 0.8 ? 24 : Math.min(60, 24 + (el - 0.8) * 16);
-      cars.forEach(function (c) { c.t += c.v * dt; });
-      cars = cars.filter(function (c) { return c.t > -0.02 && c.t < 1.15; });
-      if (!cars.some(function (c) { return c.lane === 0 && c.t < 0.3; })) spawn(0, 0.0);
-      if (!cars.some(function (c) { return c.lane === 1 && c.t > 0.7; })) spawn(1, 1.12);
-      person.x += person.dir * 38 * dt;
-      if (person.x < 800) person.dir = 1; if (person.x > 1060) { person.dir = -1; person.id++; }
-      render(now);
+      var t = (now - start) / 1000, dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
+      step(t, dt); render(t, dt);
       if (running) requestAnimationFrame(tick); else last = null;
     }
-    function render(now) {
-      var alerting = drawScene(now);
-      cars.slice().sort(function (a, b) { return a.t - b.t; }).forEach(drawCar);
-      drawPerson(alerting);
-      hud(alerting, now);
-    }
     function setRun(on) { if (on && !running && !reduce) { running = true; requestAnimationFrame(tick); } if (!on) running = false; }
-    if (reduce) { fpsShown = 60; person.x = 860; render(0); }
-    else if (hasIO) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRun(visible && !document.hidden); }).observe(cv);
-    else setRun(true);
-    document.addEventListener('visibilitychange', function () { setRun(visible && !document.hidden); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reduce) render(0); });
+    function still() { for (var i = 0; i < 60; i++) frameMs.push(16.7 + (i % 3) * .3); fpsNow = 60; person.x = 10; render(3, 0); }
+    function boot() {
+      paintBackground();
+      for (var i = 0; i < 60; i++) frameMs.push(41.7 + (Math.random() - .5));
+      if (reduce) return still();
+      if (hasIO) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRun(visible && !document.hidden); }).observe(cv);
+      else setRun(true);
+      document.addEventListener('visibilitychange', function () { setRun(visible && !document.hidden); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
 
     /* ---------- Load sequence ---------- */
     requestAnimationFrame(function () { root.classList.add('ready'); });
@@ -772,7 +946,7 @@
     if (reduce || !hasIO) { document.querySelectorAll('.block h2.title').forEach(function (h) { h.classList.add('in'); }); return; }
 
     /* ---------- Section titles, reveals and number count-ups ---------- */
-    var groups = document.querySelectorAll('.block .intro, .oss-total, .project, .repo, .fact, .skills > div');
+    var groups = document.querySelectorAll('.block .intro, .oss-total, .project, .repo, .fact, .cert, .mini, .skills > div');
     var count = new Map();
     groups.forEach(function (el) {
       var n = count.get(el.parentNode) || 0; count.set(el.parentNode, n + 1);
