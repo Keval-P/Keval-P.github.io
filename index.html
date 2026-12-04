@@ -133,13 +133,16 @@
     .sheet-no { margin: 0 0 0.9rem; font: 500 0.74rem/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
     .sheet-no::before { content: "// "; color: var(--ochre); }
     .paper .sheet-no::before { color: var(--ochre-dk); }
+    .js .block .sheet-no, .js .contact .sheet-no { clip-path: inset(0 100% 0 0); }
+    .js .block .sheet-no.in, .js .contact .sheet-no.in { clip-path: inset(0 0 0 0); transition: clip-path .8s steps(28); }
 
     /* Header: title strip with an ochre rule on top */
     header.site {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(14, 38, 51, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: rgba(14, 38, 51, .97);
       border-top: 3px solid var(--ochre); border-bottom: 1px solid var(--line-2);
     }
+    .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ochre); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; pointer-events: none; }
     header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-height: 4rem; flex-wrap: wrap; padding-block: 0.45rem; }
     .home { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.7rem; }
     .kp {
@@ -165,9 +168,13 @@
       display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.8rem 1.2rem;
       font-size: 0.85rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
       color: var(--ink); border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: transparent;
-      transition: background-color .2s, color .2s, transform .2s;
+      transition: background-color .2s, color .2s, transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
     }
-    .btn:hover { background: rgba(231,238,241,.08); color: var(--ink); transform: translate(-1px, -1px); }
+    .btn.primary::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 2px, transparent 2px 7px); transform: translateX(-101%); transition: transform .45s cubic-bezier(.2,.75,.1,1); pointer-events: none; }
+    .btn.primary:hover::after { transform: none; }
+    .btn:hover { background: rgba(231,238,241,.08); color: var(--ink); transform: translate(-2px, -2px); }
+    .btn:active { transform: translate(1px, 1px); }
     .btn.primary { background: var(--ochre); color: var(--navy-3); border-color: var(--ochre); outline: none; box-shadow: 4px 4px 0 var(--navy-3); }
     .btn.primary:hover { background: #e6bb45; color: var(--navy-3); box-shadow: 6px 6px 0 var(--navy-3); }
     .ic { width: 1.1em; height: 1.1em; flex: none; }
@@ -175,6 +182,18 @@
     .tagline { margin: 1.6rem 0 0; font: 500 0.72rem/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
     /* Hero: statement headline + an engineering title block */
+    .hero { position: relative; overflow: hidden; isolation: isolate; }
+    .hero > .wrap { position: relative; z-index: 1; }
+    .sweep { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; z-index: 0; background: var(--ochre); box-shadow: 0 0 18px 3px rgba(214,168,50,.45); opacity: 0; pointer-events: none; }
+    .js.ready .sweep { animation: sweep 1.6s .1s cubic-bezier(.5,0,.3,1) both; }
+    @keyframes sweep { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translateX(100vw); opacity: 0; } }
+    .xh { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+    .xh.on { opacity: 1; }
+    .xh i { position: absolute; left: 0; top: 0; background: rgba(214,168,50,.38); will-change: transform; }
+    .xh .h { width: 100%; height: 1px; }
+    .xh .v { width: 1px; height: 100%; }
+    .xh b { position: absolute; left: 0; top: 0; font: 500 0.62rem/1 var(--mono); letter-spacing: 0.1em; color: var(--ochre); padding: 0.35rem 0.45rem; will-change: transform; white-space: nowrap; }
+    @media (hover: none), (pointer: coarse) { .xh { display: none; } }
     .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5.5rem); border-bottom: 1px solid var(--line-2); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
     .hero h1 {
@@ -209,9 +228,16 @@
     .js.ready .hero h1 .line:nth-child(2) span { transition-delay: .08s; }
     .js.ready .hero h1 .line:nth-child(3) span { transition-delay: .16s; }
     .js.ready .hero h1 .line:nth-child(4) span { transition-delay: .24s; }
-    .js.ready .hero .lede, .js.ready .hero .actions, .js.ready .hero .tagline, .js.ready .hero .sheet-no { opacity: 1; transition: opacity .7s .45s; }
+    .js.ready .hero .lede, .js.ready .hero .actions, .js.ready .hero .tagline, .js.ready .hero .sheet-no { opacity: 1; transition: opacity .5s .15s; }
     .js.ready .spec { opacity: 1; transform: none; transition: opacity .8s .35s, transform 1s .35s cubic-bezier(.2,.75,.1,1); }
-    .js.ready .stamp { animation: stamp .5s 1.1s both cubic-bezier(.3,1.6,.5,1); }
+    .js .spec dd, .js .spec dt, .js .tblock tr { clip-path: inset(0 100% 0 0); }
+    .js.ready .spec dd, .js.ready .spec dt, .js.ready .tblock tr { clip-path: inset(0 0 0 0); transition: clip-path .6s steps(22); }
+    .js.ready .spec dt:nth-of-type(1) { transition-delay: .55s; } .js.ready .spec dd:nth-of-type(1) { transition-delay: .65s; }
+    .js.ready .spec dt:nth-of-type(2) { transition-delay: .8s; } .js.ready .spec dd:nth-of-type(2) { transition-delay: .9s; }
+    .js.ready .spec dt:nth-of-type(3) { transition-delay: 1.05s; } .js.ready .spec dd:nth-of-type(3) { transition-delay: 1.15s; }
+    .js.ready .tblock tr:nth-child(1) { transition-delay: 1.3s; } .js.ready .tblock tr:nth-child(2) { transition-delay: 1.38s; }
+    .js.ready .tblock tr:nth-child(3) { transition-delay: 1.46s; } .js.ready .tblock tr:nth-child(4) { transition-delay: 1.54s; }
+    .js.ready .stamp { animation: stamp .5s 1.75s both cubic-bezier(.3,1.6,.5,1); }
     @keyframes stamp { from { transform: rotate(12deg) scale(1.6); opacity: 0; } to { transform: rotate(12deg) scale(1); opacity: 1; } }
 
     /* Sections */
@@ -225,15 +251,19 @@
 
     /* Sheet 02: dials, live drawing, frame-time chart */
     .dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0 0 3rem; }
+    @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
     .dial { text-align: center; }
     .dial .face {
       width: 8.2rem; height: 8.2rem; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; position: relative;
       background:
-        radial-gradient(circle, #59707a 0 57%, transparent 58%),
+        radial-gradient(circle, #59707a 0 50%, #4b636e 50.5% 52.5%, transparent 53%),
         repeating-conic-gradient(from -1deg, rgba(242,234,216,.85) 0 2deg, transparent 2deg 30deg),
-        radial-gradient(circle, #4b636e 0 68%, #344c58 69% 100%);
+                conic-gradient(from -135deg, var(--ochre) calc(var(--p) * 270deg), #344c58 0);
+      --p: var(--v); transition: --p 1.8s .15s cubic-bezier(.2,.75,.1,1), transform .4s;
       box-shadow: 0 0 0 2px #4b636e, 0 0 0 5px var(--paper), 0 0 0 6px #4b636e;
     }
+    .js .dial:not(.in) .face { --p: 0; transition: none; }
+    .dial:hover .face { transform: rotate(-6deg); }
     .dial .face b { font: 600 1.35rem/1 var(--mono); color: #eaf2f4; letter-spacing: -0.02em; }
     .dial h3 { margin: 0; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-dk); }
     .dial p { margin: 0.35rem auto 0; max-width: 22ch; font-size: 0.85rem; color: var(--muted-dk); line-height: 1.45; }
@@ -270,6 +300,12 @@
       padding: 2rem 1.9rem; margin: 0 0 1.6rem; border: 1px solid var(--line-2); outline: 1px solid var(--line-2); outline-offset: 5px;
       background: rgba(11, 30, 41, .45); transition: outline-color .3s, border-color .3s;
     }
+    .project::before, .project::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--ochre); pointer-events: none; transition: transform .6s .25s cubic-bezier(.2,.75,.1,1), opacity .6s .25s, width .3s, height .3s; }
+    .project::before { top: -7px; left: -7px; border-width: 2px 0 0 2px; }
+    .project::after { bottom: -7px; right: -7px; border-width: 0 2px 2px 0; }
+    .js .project:not(.in)::before { transform: translate(24px, 24px); opacity: 0; }
+    .js .project:not(.in)::after { transform: translate(-24px, -24px); opacity: 0; }
+    .project:hover::before, .project:hover::after { width: 34px; height: 34px; transition-delay: 0s; }
     .project:hover { border-color: rgba(214,168,50,.55); outline-color: rgba(214,168,50,.35); }
     .project .dwg { position: absolute; top: 0.75rem; right: 1rem; font: 500 0.64rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .project h3 { margin: 0; font-size: 1.4rem; line-height: 1.15; font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; color: var(--ochre); }
@@ -314,6 +350,9 @@
     .repo li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; border: 1.5px solid #2f7d45; background: #57b26f; }
     .repo li a { color: var(--ink-dk); }
     .repo li:last-child { margin: 0; }
+    .repo li::before { transition: transform .35s .2s cubic-bezier(.3,1.6,.5,1); }
+    .js .repo:not(.in) li::before { transform: scale(0); }
+    .repo li:nth-child(2)::before { transition-delay: .28s; } .repo li:nth-child(3)::before { transition-delay: .36s; } .repo li:nth-child(4)::before { transition-delay: .44s; } .repo li:nth-child(n+5)::before { transition-delay: .52s; }
     .repo time { color: var(--muted-dk); font: 500 0.7rem/1 var(--mono); letter-spacing: 0.06em; margin-left: 0.5rem; white-space: nowrap; }
 
     /* Certifications */
@@ -367,7 +406,7 @@
       display: grid; place-items: center; text-align: center; background: var(--navy-2); border: 2px solid var(--ochre); outline: 1px dashed rgba(214,168,50,.6); outline-offset: -8px;
       font: 600 0.52rem/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre); text-decoration: none; transition: transform .3s;
     }
-    .totop:hover { transform: translate(-50%, -50%) rotate(-8deg); color: var(--ochre); }
+    .totop:hover { transform: translate(-50%, -50%) translateY(-4px); color: var(--ochre); background: #12303f; }
     .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2rem; }
     .foot-grid h2 { margin: 0 0 0.6rem; font-size: 1.4rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ochre); }
     .foot-grid h3 { margin: 0 0 0.8rem; font: 600 0.68rem/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre); }
@@ -402,7 +441,12 @@
       html { scroll-behavior: auto; }
       .js .hero h1 .line span, .js .feed, .js .spec, .js .reveal { transform: none; }
       .js .hero .lede, .js .hero .actions, .js .hero .tagline, .js .hero .sheet-no, .js .feed, .js .spec, .js .reveal { opacity: 1; }
-      .js.ready .stamp { animation: none; }
+      .js.ready .stamp, .js.ready .sweep { animation: none; }
+      .xh { display: none; }
+      .js .spec dd, .js .spec dt, .js .tblock tr, .js .block .sheet-no, .js .contact .sheet-no { clip-path: none; }
+      .js .dial:not(.in) .face { --p: var(--v); }
+      .js .project:not(.in)::before, .js .project:not(.in)::after { transform: none; opacity: 1; }
+      .js .repo:not(.in) li::before { transform: none; }
       *, *::before, *::after { transition: none !important; }
     }
     @media print {
@@ -415,6 +459,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
+    <span class="progress" aria-hidden="true"></span>
     <div class="wrap">
       <a class="home" href="#top" aria-label="Keval Pandya, back to top"><span class="kp" aria-hidden="true">KP</span><span class="who">Keval Pandya<small>AI/ML Engineer, Computer Vision</small></span></a>
       <nav aria-label="Main">
@@ -431,6 +476,8 @@
 
   <main id="main">
     <section class="hero bp" id="top" aria-labelledby="name">
+      <span class="sweep" aria-hidden="true"></span>
+      <div class="xh" aria-hidden="true"><i class="h"></i><i class="v"></i><b></b></div>
       <div class="wrap">
         <div class="hero-grid">
           <div>
@@ -470,10 +517,10 @@
         <h2 class="title" id="results-title">Engineering, measured in production.</h2>
         <p class="intro">Numbers from the systems on the next sheet. Every optimised model was checked against its original accuracy before rollout.</p>
         <div class="dials">
-          <div class="dial"><div class="face"><b>2.5×</b></div><h3>Gate throughput</h3><p>24 → 60 FPS across 10 cameras with batched FP16 TensorRT.</p></div>
-          <div class="dial"><div class="face"><b>10×</b></div><h3>Defect detection</h3><p>5 s → 500 ms per frame on a Jetson Orin NX.</p></div>
-          <div class="dial"><div class="face"><b>98%</b></div><h3>Plate reads</h3><p>Read-and-match accuracy up from 70%, day and night.</p></div>
-          <div class="dial"><div class="face"><b>2×</b></div><h3>Cameras per Jetson</h3><p>Danger zone: 5 → 10 cameras on one Orin Nano.</p></div>
+          <div class="dial"><div class="face" style="--v: .83"><b>2.5×</b></div><h3>Gate throughput</h3><p>24 → 60 FPS across 10 cameras with batched FP16 TensorRT.</p></div>
+          <div class="dial"><div class="face" style="--v: 1"><b>10×</b></div><h3>Defect detection</h3><p>5 s → 500 ms per frame on a Jetson Orin NX.</p></div>
+          <div class="dial"><div class="face" style="--v: .98"><b>98%</b></div><h3>Plate reads</h3><p>Read-and-match accuracy up from 70%, day and night.</p></div>
+          <div class="dial"><div class="face" style="--v: .5"><b>2×</b></div><h3>Cameras per Jetson</h3><p>Danger zone: 5 → 10 cameras on one Orin Nano.</p></div>
         </div>
         <div class="drawings">
           <figure class="feed">
@@ -1261,7 +1308,30 @@
     if (reduce || !hasIO) fig.classList.remove('reset');
     else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { setTimeout(play, 300); o.disconnect(); } }, { threshold: 0.35 }).observe(fig);
 
-    if (reduce || !hasIO) { document.querySelectorAll('.block h2.title').forEach(function (h) { h.classList.add('in'); }); return; }
+    /* ---------- Scroll progress on the header ---------- */
+    var bar = document.querySelector('.progress'), ticking = false;
+    function prog() { ticking = false; var m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, scrollY / m) : 0) + ')'; }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+    addEventListener('resize', prog, { passive: true }); prog();
+
+    /* ---------- Drafting crosshair over the hero ---------- */
+    var hero = document.querySelector('.hero'), xh = hero.querySelector('.xh');
+    if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var xhH = xh.querySelector('.h'), xhV = xh.querySelector('.v'), xhB = xh.querySelector('b'), mx = 0, my = 0, pend = false;
+      function drawXh() {
+        pend = false;
+        xhH.style.transform = 'translateY(' + my + 'px)'; xhV.style.transform = 'translateX(' + mx + 'px)';
+        xhB.style.transform = 'translate(' + (mx + 6) + 'px,' + (my + 6) + 'px)';
+        xhB.textContent = 'X ' + String(Math.round(mx)).padStart(4, '0') + '  Y ' + String(Math.round(my)).padStart(4, '0');
+      }
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+        xh.classList.add('on'); if (!pend) { pend = true; requestAnimationFrame(drawXh); }
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () { xh.classList.remove('on'); });
+    }
+
+    if (reduce || !hasIO) { document.querySelectorAll('.block h2.title, .sheet-no, .dial').forEach(function (h) { h.classList.add('in'); }); return; }
 
     /* ---------- Section titles, reveals and number count-ups ---------- */
     var groups = document.querySelectorAll('.block .intro, .dial, .feed, .frames, .oss-total, .project, .repo, .fact, .cert, .mini, .edge-card, .skills > div');
@@ -1270,6 +1340,14 @@
       var n = count.get(el.parentNode) || 0; count.set(el.parentNode, n + 1);
       el.classList.add('reveal'); el.style.setProperty('--d', Math.min(n % 6, 4) * 70 + 'ms');
     });
+    function countDial(b) {
+      var m = /^([\d.]+)(.*)$/.exec(b.textContent); if (!m) return;
+      var to = +m[1], dec = (m[1].split('.')[1] || '').length, rest = m[2], t0 = performance.now() + 150;
+      (function step(now) {
+        var k = Math.max(0, Math.min((now - t0) / 1600, 1)), v = to * (1 - Math.pow(1 - k, 3));
+        b.textContent = v.toFixed(dec) + rest; if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
     function countUp(b) {
       var m = /^(\d+) → (\d+)(.*)$/.exec(b.textContent); if (!m) return;
       var from = +m[1], to = +m[2], rest = m[3], t0 = performance.now();
@@ -1282,11 +1360,13 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('in'); io.unobserve(e.target);
-        var b = e.target.querySelector && e.target.querySelector('.result b'); if (b) countUp(b);
+        var lab = e.target.previousElementSibling; if (lab && lab.classList.contains('sheet-no')) lab.classList.add('in');
+        var b = e.target.querySelector('.result b'); if (b) countUp(b);
+        if (e.target.classList.contains('dial')) countDial(e.target.querySelector('.face b'));
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     groups.forEach(function (el) { io.observe(el); });
-    document.querySelectorAll('.block h2.title').forEach(function (h) { io.observe(h); });
+    document.querySelectorAll('.block h2.title, .contact h2').forEach(function (h) { io.observe(h); });
 
     /* ---------- Highlight the current section in the header ---------- */
     var links = {}; document.querySelectorAll('header.site nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
