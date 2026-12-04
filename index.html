@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f1724" />
   <title>Keval Pandya | AI/ML Engineer for Computer Vision, GPU Inference and Edge AI</title>
   <meta name="description" content="Keval Pandya is an AI/ML engineer in Ahmedabad, India who makes computer vision models run in real time with TensorRT, CUDA, DeepStream and NVIDIA Jetson. Open source contributor to Ultralytics, NVIDIA TensorRT and Hugging Face Transformers." />
-  <meta name="keywords" content="Keval Pandya, Keval-P, AI engineer, ML engineer, computer vision engineer, TensorRT, CUDA, DeepStream, NVIDIA Jetson, edge AI, GPU inference, Ultralytics, YOLO, Ahmedabad" />
+  <meta name="keywords" content="Keval Pandya, Keval-P, AI engineer, ML engineer, computer vision engineer, Axelera AIPU, edge AI accelerator, INT8, TensorRT, CUDA, DeepStream, NVIDIA Jetson, edge AI, GPU inference, Ultralytics, YOLO, Ahmedabad" />
   <meta name="author" content="Keval Pandya" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://keval-p.github.io/" />
@@ -55,7 +55,7 @@
         { "@type": "EducationalOccupationalCredential", "name": "TensorFlow Developer Certificate", "credentialCategory": "certification" },
         { "@type": "EducationalOccupationalCredential", "name": "AI Programming with Python Nanodegree, Udacity", "credentialCategory": "certificate" }
       ],
-      "knowsAbout": ["Computer vision", "TensorFlow", "MLflow", "Weights & Biases", "Kubernetes", "GPU inference", "TensorRT", "CUDA", "NVIDIA DeepStream", "NVIDIA Jetson", "ONNX", "PyTorch", "Edge AI", "Vision-language models", "Open source"],
+      "knowsAbout": ["Computer vision", "Axelera AIPU", "INT8 quantization", "Coral Edge TPU", "TensorFlow", "MLflow", "Weights & Biases", "Kubernetes", "GPU inference", "TensorRT", "CUDA", "NVIDIA DeepStream", "NVIDIA Jetson", "ONNX", "PyTorch", "Edge AI", "Vision-language models", "Open source"],
       "sameAs": [
         "https://github.com/Keval-P",
         "https://www.linkedin.com/in/keval-pandya-ai-ml-engineer",
@@ -240,13 +240,23 @@
     .fact ul.points { margin: .6rem 0 0; padding-left: 1.1rem; max-width: var(--measure); color: #c9d3df; }
     .fact ul.points li { margin: .35rem 0; }
     .fact ul.points li::marker { color: var(--cyan); }
+    .edge { padding: 2.25rem 0 2.5rem; border-top: 1px solid var(--rule); }
+    .edge-intro { margin: -.4rem 0 1.3rem; color: var(--muted); max-width: var(--measure); }
+    .edge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+    .edge-card { padding: 1.3rem; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--amber); border-radius: 8px; }
+    .edge-card:first-child { border-top-color: #5fd49b; }
+    .edge-card:last-child { border-top-color: var(--cyan); }
+    .edge-card h4 { margin: 0; font-size: 1.15rem; }
+    .edge-card .points { margin: .5rem 0 0; padding-left: 1.1rem; color: #c9d3df; font-size: .95rem; }
+    .edge-card .points li { margin: .35rem 0; }
+    .edge-card .points li::marker { color: var(--cyan); }
     .minor { padding: 2rem 0 0; border-top: 1px solid var(--rule); }
     .minor-title { margin: 0 0 1.1rem; font-size: 1.1rem; font-weight: 750; color: var(--muted); }
     .minor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
     .mini { padding: 1.2rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; transition: border-color .25s, transform .25s; }
     .mini:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .mini h4 { margin: 0; font-size: 1.05rem; }
-    .mini .mini-result { margin: .4rem 0 .5rem; color: var(--amber); font-weight: 820; font-stretch: 112%; font-size: 1.35rem; }
+    .mini .mini-result, .edge-card .mini-result { margin: .4rem 0 .5rem; color: var(--amber); font-weight: 820; font-stretch: 112%; font-size: 1.35rem; }
     .mini p { margin: 0; color: #c2ccd8; font-size: .95rem; }
     .fact { padding: 1.2rem 0; }
     .fact h3 { margin: 0; font-size: 1.05rem; font-weight: 750; }
@@ -329,7 +339,7 @@
           </div>
           <figure class="feed">
             <canvas id="feed" width="960" height="600" role="img" aria-label="Animated illustration of a gate camera: vehicles are detected and tracked with labelled boxes, a person entering a restricted zone raises an alert, and the frame rate climbs from 24 to 60 FPS."></canvas>
-            <figcaption><span>Illustration: gate camera with detection, tracking and a safety zone</span><span>Baseline <b>24 FPS</b>, TensorRT <b>60 FPS</b></span></figcaption>
+            <figcaption><span>Illustration: gate camera with detection, tracking and a safety zone</span><span>TensorRT on RTX, INT8 OCR on Axelera AIPU</span></figcaption>
           </figure>
         </div>
 
@@ -495,6 +505,42 @@
             </ul>
           </div>
         </article>
+
+        <div class="edge">
+          <h3 class="minor-title">Edge accelerators</h3>
+          <p class="edge-intro">The same models rarely run unchanged on every device. These are the accelerators I have taken models to in production, and what each one needed.</p>
+          <div class="edge-grid">
+            <article class="edge-card">
+              <h4>Axelera AIPU</h4>
+              <p class="mini-result">INT8, multi-gate</p>
+              <ul class="points">
+                <li>Reworked the yard detection and OCR backbone for the NPU: lighter attention blocks, different convolution types and activations the AIPU supports.</li>
+                <li>Model surgery on the ONNX graph so the network compiles for the AIPU, then INT8 quantisation, checked against the FP32 model.</li>
+                <li>Gate-side edge PCs at the port run custom INT8 models with GStreamer input, so one edge PC handles several gates.</li>
+              </ul>
+              <ul class="tags"><li>INT8</li><li>ONNX surgery</li><li>NPU ops</li><li>GStreamer</li></ul>
+            </article>
+            <article class="edge-card">
+              <h4>NVIDIA Jetson and RTX</h4>
+              <p class="mini-result">TensorRT FP16</p>
+              <ul class="points">
+                <li>FP16 TensorRT engines with batched inference on RTX servers and Jetson Orin Nano, Orin NX and AGX Xavier.</li>
+                <li>Video decode with NVDEC into NVMM buffers and CV-CUDA preprocessing, so frames stay on the GPU.</li>
+                <li>Profiling with Nsight Systems, Nsight Compute and trtexec before changing anything.</li>
+              </ul>
+              <ul class="tags"><li>TensorRT</li><li>DeepStream</li><li>CV-CUDA</li><li>JetPack</li></ul>
+            </article>
+            <article class="edge-card">
+              <h4>Coral Edge TPU</h4>
+              <p class="mini-result">Full INT8 TFLite</p>
+              <ul class="points">
+                <li>A custom person detector converted to full INT8 TFLite for the Edge TPU on a Raspberry Pi 5 (8 GB).</li>
+                <li>Accuracy kept in line with FP32 while running in real time.</li>
+              </ul>
+              <ul class="tags"><li>TFLite</li><li>INT8</li><li>Raspberry Pi 5</li></ul>
+            </article>
+          </div>
+        </div>
 
         <div class="minor">
           <h3 class="minor-title">Smaller projects</h3>
@@ -771,14 +817,25 @@
 
     var nextId = 21, vehicles = [], tracks = {};
     var palette = ['#3b5f8f', '#8a3d3d', '#2f6f5a', '#6d5a8f', '#9a7434', '#5b6b7d'];
-    function spawn(dir, z) {
-      var truck = Math.random() < .5;
-      vehicles.push({ id: nextId++, dir: dir, x: dir < 0 ? -3.6 : 3.6, z: z, v: (truck ? 7 : 10) + Math.random() * 3, truck: truck,
-        col: palette[nextId % palette.length], conf: .9 + Math.random() * .08, born: -1 });
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function digits(n) { var o = ''; for (var i = 0; i < n; i++) o += Math.floor(Math.random() * 10); return o; }
+    function containerNo() { // ISO 6346 owner code, serial and check digit
+      var owner = pick(['MSKU', 'TGHU', 'CMAU', 'HLXU', 'MSCU', 'OOLU']), serial = digits(6), code = owner + serial, sum = 0, vals = {}, v = 10;
+      for (var c = 65; c <= 90; c++) { if (v % 11 === 0) v++; vals[String.fromCharCode(c)] = v++; }
+      for (var i = 0; i < 10; i++) sum += (i < 4 ? vals[code[i]] : +code[i]) * Math.pow(2, i);
+      return owner + ' ' + serial + ' ' + (sum % 11 % 10);
     }
-    spawn(-1, 80); spawn(-1, 40); spawn(1, 24); spawn(1, 62);
+    function plateNo() { return pick(['GJ 01', 'GJ 06', 'GJ 18', 'MH 04', 'RJ 14']) + ' ' + pick(['AB', 'CT', 'AZ', 'BX', 'DV', 'KT']) + ' ' + digits(4); }
+    function spawn(dir, z) {
+      var truck = Math.random() < .55;
+      vehicles.push({ id: nextId++, dir: dir, x: dir < 0 ? -3.6 : 3.6, z: z, v: (truck ? 7 : 10) + Math.random() * 3, truck: truck,
+        col: truck ? pick(['#2c5a8c', '#8a3a3a', '#2f6f5a', '#7a5a2a', '#5d4a8a']) : pick(['#c7ccd4', '#5b6b7d', '#8a2f2f', '#1f2a38', '#d8d2c4']),
+        cab: pick(['#d9dde3', '#c2462f', '#2f5c9e', '#e0a730']), conf: .9 + Math.random() * .08, born: -1,
+        plate: plateNo(), cont: truck ? containerNo() : '', iso: pick(['22G1', '45G1', '42G1']), read: false });
+    }
+    spawn(-1, 120); spawn(-1, 80); spawn(-1, 42);
     var person = { x: 17, z: 30, dir: -1, id: 7, born: -1 };
-    var boom = 0, start = null, last = null, alertSince = -1;
+    var boom = 0, start = null, last = null, alertSince = -1, lastRead = null;
     var frameMs = [], fpsNow = 24;
 
     function drawGate() {
@@ -812,12 +869,25 @@
       ctx.lineCap = 'butt';
       if (person.born < 0) person.born = t;
       detection([x - .42 * s, y - 1.86 * s, x + .42 * s, y + .04 * s], 'person ' + (alerting ? '0.97' : '0.95') + '  #' + person.id, alerting ? RED : CYAN, t - person.born);
+      var fr = [x - .2 * s, y - 1.9 * s, x + .2 * s, y - 1.5 * s];
+      ctx.strokeStyle = '#5fd49b'; ctx.lineWidth = 1.5; ctx.strokeRect(fr[0], fr[1], fr[2] - fr[0], fr[3] - fr[1]);
+      ctx.font = '700 11px ' + FONT; var fl = 'FR  Worker 0412  0.94', fw = ctx.measureText(fl).width + 10;
+      var lx = Math.min(fr[2] + 6, W - fw - 4);
+      ctx.fillStyle = '#5fd49b'; ctx.fillRect(lx, fr[1], fw, 15); ctx.fillStyle = '#0c1118'; ctx.fillText(fl, lx + 5, fr[1] + 11);
     }
 
     function hud(t, alerting) {
       ctx.font = '700 13px ' + FONT;
       ctx.fillStyle = 'rgba(8,13,21,.72)'; ctx.fillRect(16, 16, 172, 28);
       ctx.fillStyle = '#e9eef5'; ctx.fillText('CAM 03   Gate 2 inbound', 26, 35);
+      // what runs where: the same split as the deployed gate systems
+      var rows = [['Vehicle detect', 'YOLO  TensorRT FP16  RTX', AMBER], ['Plate + container OCR', 'INT8  Axelera AIPU', '#5fd49b'], ['Face recognition', 'ONNX Runtime  Qdrant', CYAN]];
+      ctx.fillStyle = 'rgba(8,13,21,.72)'; ctx.fillRect(16, 50, 300, 64);
+      rows.forEach(function (r, i) {
+        ctx.fillStyle = r[2]; ctx.fillRect(26, 61 + i * 18, 6, 6);
+        ctx.fillStyle = '#93a3b8'; ctx.font = '600 11px ' + FONT; ctx.fillText(r[0], 38, 67 + i * 18);
+        ctx.fillStyle = '#e9eef5'; ctx.font = '700 11px ' + FONT; ctx.fillText(r[1], 174, 67 + i * 18);
+      });
       var d = new Date(), ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (v) { return (v < 10 ? '0' : '') + v; }).join(':');
       ctx.fillStyle = 'rgba(8,13,21,.72)'; ctx.fillRect(W - 128, 16, 112, 28);
       ctx.fillStyle = RED; ctx.globalAlpha = .55 + .45 * Math.sin(t * 4); ctx.beginPath(); ctx.arc(W - 112, 30, 5, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
@@ -840,6 +910,16 @@
       ctx.fillStyle = 'rgba(8,13,21,.8)'; ctx.fillRect(W - 128, H - 46, 112, 30);
       ctx.fillStyle = '#e9eef5'; ctx.font = '700 13px ' + FONT; ctx.fillText('Tracks  ' + live, W - 114, H - 26);
 
+      if (lastRead) { // gate read panel: the same numbers as painted on the vehicle
+        var lr = lastRead.v, fl = Math.max(0, 1 - (t - lastRead.t) / .8), qx = 300, qy = H - 74, qw = 500;
+        ctx.fillStyle = 'rgba(8,13,21,.85)'; ctx.fillRect(qx, qy, qw, 58);
+        ctx.strokeStyle = 'rgba(95,212,155,' + (.25 + fl * .75) + ')'; ctx.lineWidth = 1.5; ctx.strokeRect(qx, qy, qw, 58);
+        ctx.fillStyle = '#93a3b8'; ctx.font = '600 11px ' + FONT; ctx.fillText('GATE READ   track #' + lr.id, qx + 12, qy + 17);
+        ctx.fillText(lr.truck ? 'CONTAINER' : 'VEHICLE', qx + 12, qy + 33); ctx.fillText('PLATE', qx + 300, qy + 33);
+        ctx.fillStyle = '#5fd49b'; ctx.font = '800 17px ' + FONT; ctx.fillText(lr.truck ? lr.cont + '  ' + lr.iso : 'Car, no container', qx + 12, qy + 51);
+        ctx.fillStyle = CYAN; ctx.fillText(lr.plate, qx + 300, qy + 51);
+        ctx.fillStyle = '#3fb950'; ctx.font = '700 11px ' + FONT; ctx.fillText('Matched', qx + qw - 62, qy + 17);
+      }
       if (alerting) {
         var k = ease((t - alertSince) / .3), bw = 286;
         ctx.globalAlpha = k; ctx.fillStyle = RED; ctx.fillRect(W / 2 - bw / 2, 16 - (1 - k) * 20, bw, 30);
@@ -850,6 +930,34 @@
       var v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
       v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
       ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    }
+
+    // text painted on a vehicle face (container number), with an OCR box once close enough
+    function label3d(v, z, y, text, w) {
+      if (!text) return;
+      var a = P(v.x - w / 2, y + .25, z), b = P(v.x + w / 2, y - .25, z), hpx = b[1] - a[1];
+      if (hpx < 4) return;
+      ctx.fillStyle = 'rgba(245,245,240,.9)'; ctx.font = '800 ' + Math.max(5, hpx * .8) + 'px ' + FONT;
+      ctx.textAlign = 'center'; ctx.fillText(text, (a[0] + b[0]) / 2, b[1] - hpx * .12); ctx.textAlign = 'left';
+      v.contBox = [a[0], a[1], b[0], b[1]];
+    }
+    function doors(v) {
+      ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
+      var m1 = P(v.x, .2, v.z - .01), m2 = P(v.x, 3.7, v.z - .01);
+      ctx.beginPath(); ctx.moveTo(m1[0], m1[1]); ctx.lineTo(m2[0], m2[1]); ctx.stroke();
+      [-.7, -.35, .35, .7].forEach(function (dx) { var a = P(v.x + dx, .3, v.z - .01), c = P(v.x + dx, 3.6, v.z - .01); ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); });
+    }
+    function plate3d(v) {
+      var z = v.z - .02, a = P(v.x - .3, .62, z), b = P(v.x + .3, .48, z), hpx = b[1] - a[1];
+      if (hpx < 1.5) { v.plateBox = null; return; }
+      ctx.fillStyle = v.truck || v.dir > 0 ? '#f2c94c' : '#f4f4f0'; ctx.fillRect(a[0], a[1], b[0] - a[0], hpx);
+      if (hpx > 6) { ctx.fillStyle = '#111'; ctx.font = '800 ' + hpx * .62 + 'px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(v.plate.replace(/ /g, ''), (a[0] + b[0]) / 2, b[1] - hpx * .25); ctx.textAlign = 'left'; }
+      v.plateBox = [a[0], a[1], b[0], b[1]];
+    }
+    function smallBox(r, text, col) {
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.strokeRect(r[0] - 2, r[1] - 2, r[2] - r[0] + 4, r[3] - r[1] + 4);
+      ctx.font = '700 11px ' + FONT; var tw = ctx.measureText(text).width + 10;
+      ctx.fillStyle = col; ctx.fillRect(r[0] - 2, r[3] + 3, tw, 15); ctx.fillStyle = '#0c1118'; ctx.fillText(text, r[0] + 3, r[3] + 14);
     }
 
     function render(t, dt) {
@@ -868,13 +976,30 @@
       items.forEach(function (it) {
         if (it.g) return drawGate();
         if (it.p) return drawPerson(t, alerting);
-        var v = it.v, L = v.truck ? 12 : 4.6, Hh = v.truck ? 3.9 : 1.5, Ww = v.truck ? 2.6 : 1.9;
-        var nz = v.dir < 0 ? v.z : v.z, col = v.col;
+        var v = it.v;
         ctx.globalAlpha = Math.max(0, Math.min(1, (v.z - 11) / 6));
-        var b = cuboid(v.x, nz, Ww, Hh, L, col, { ribs: v.truck, glass: !v.truck || false, lights: v.dir < 0 ? 'rgba(255,240,200,.55)' : 'rgba(255,70,70,.55)' });
-        if (v.truck) cuboid(v.x, nz - (v.dir < 0 ? 0 : 0), Ww, 2.4, 2.2, shade(col, .8), { glass: true, lights: v.dir < 0 ? 'rgba(255,240,200,.55)' : 'rgba(255,70,70,.55)' });
+        var head = 'rgba(255,240,200,.55)', tail = 'rgba(255,60,60,.6)', boxes2 = [], b;
+        if (v.truck) {
+          // inbound shows the cab front; outbound shows the container's rear doors, cab furthest away
+          if (v.dir < 0) {
+            boxes2.push(cuboid(v.x, v.z + 2.6, 2.5, 3.9, 12, v.col, { ribs: true }));
+            boxes2.push(cuboid(v.x, v.z, 2.5, 2.7, 2.5, v.cab, { glass: true, lights: head }));
+            label3d(v, v.z + 2.58, 3.3, v.cont, 2.0);
+          } else {
+            boxes2.push(cuboid(v.x, v.z + 12.2, 2.5, 2.7, 2.5, v.cab, {}));
+            boxes2.push(cuboid(v.x, v.z, 2.5, 3.9, 12, v.col, { ribs: true, lights: tail }));
+            doors(v);
+            label3d(v, v.z - .02, 3.3, v.cont, 2.0);
+          }
+        } else {
+          boxes2.push(cuboid(v.x, v.z, 1.9, 1.5, 4.5, v.col, { glass: true, lights: v.dir < 0 ? head : tail }));
+        }
+        plate3d(v);
+        b = [Math.min.apply(0, boxes2.map(function (q) { return q[0]; })), Math.min.apply(0, boxes2.map(function (q) { return q[1]; })),
+             Math.max.apply(0, boxes2.map(function (q) { return q[2]; })), Math.max.apply(0, boxes2.map(function (q) { return q[3]; }))];
         ctx.globalAlpha = 1;
         if (v.z < 110 && v.z > 14) { if (v.born < 0) v.born = t; boxes.push([b, v]); }
+        if (v.dir < 0 && !v.read && v.z < 34) { v.read = true; lastRead = { v: v, t: t }; }
       });
       boxes.forEach(function (bv) {
         var v = bv[1], tr = tracks[v.id] = tracks[v.id] || [];
@@ -883,6 +1008,8 @@
         tr.forEach(function (p, i) { ctx.fillStyle = 'rgba(76,201,230,' + (i / tr.length * .6) + ')'; ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, 7); ctx.fill(); });
         var conf = Math.min(.99, v.conf + Math.sin(t * 2 + v.id) * .012).toFixed(2);
         detection(bv[0], (v.truck ? 'truck ' : 'car ') + conf + '  #' + v.id, AMBER, t - v.born);
+        if (v.plateBox && v.z < 48 && v.plateBox[2] - v.plateBox[0] > 9) smallBox(v.plateBox, v.plate.replace(/ /g, '') + '  ' + (0.95 + (v.id % 4) / 100).toFixed(2), CYAN);
+        if (v.truck && v.contBox && v.z < 60 && v.contBox[2] - v.contBox[0] > 30) smallBox(v.contBox, v.cont + '  ' + v.iso, '#5fd49b');
       });
       hud(t, alerting);
     }
@@ -890,7 +1017,7 @@
     function step(t, dt) {
       vehicles.forEach(function (v) {
         if (v.dir < 0) { // inbound: slow for the gate, then go when the boom is up
-          var near = v.z > 25.6 && v.z < 34, front = vehicles.some(function (o) { return o !== v && o.dir < 0 && o.z < v.z && v.z - o.z < (o.truck ? 15 : 8); });
+          var near = v.z > 25.6 && v.z < 34, front = vehicles.some(function (o) { return o !== v && o.dir < 0 && o.z < v.z && v.z - o.z < (o.truck ? 18 : 8); });
           var target = front ? 0 : (near && boom < .9 ? 2.5 : v.v);
           v.cur = (v.cur || v.v) + (target - (v.cur || v.v)) * Math.min(1, dt * 2.5);
           v.z -= v.cur * dt;
@@ -899,8 +1026,7 @@
       var waiting = vehicles.some(function (v) { return v.dir < 0 && v.z > 24 && v.z < 36; });
       boom += ((waiting ? 1 : 0) - boom) * Math.min(1, dt * 1.6);
       vehicles = vehicles.filter(function (v) { var keep = v.z > 11 && v.z < 170; if (!keep) delete tracks[v.id]; return keep; });
-      if (!vehicles.some(function (v) { return v.dir < 0 && v.z > 85; }) && Math.random() < dt * .7) spawn(-1, 150);
-      if (!vehicles.some(function (v) { return v.dir > 0 && v.z < 22; }) && Math.random() < dt * .5) spawn(1, 11.5);
+      if (!vehicles.some(function (v) { return v.dir < 0 && v.z > 105; }) && Math.random() < dt * 1.5) spawn(-1, 150);
       person.x += person.dir * 1.3 * dt;
       if (person.x < 8.6) person.dir = 1;
       if (person.x > 17.5) { person.dir = -1; person.id++; person.born = -1; }
@@ -946,7 +1072,7 @@
     if (reduce || !hasIO) { document.querySelectorAll('.block h2.title').forEach(function (h) { h.classList.add('in'); }); return; }
 
     /* ---------- Section titles, reveals and number count-ups ---------- */
-    var groups = document.querySelectorAll('.block .intro, .oss-total, .project, .repo, .fact, .cert, .mini, .skills > div');
+    var groups = document.querySelectorAll('.block .intro, .oss-total, .project, .repo, .fact, .cert, .mini, .edge-card, .skills > div');
     var count = new Map();
     groups.forEach(function (el) {
       var n = count.get(el.parentNode) || 0; count.set(el.parentNode, n + 1);
