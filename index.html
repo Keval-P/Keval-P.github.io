@@ -51,6 +51,7 @@
       "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
       "award": "The Visionary award, WebOccult Technologies, 2026",
       "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)", "credentialCategory": "certification", "url": "https://credential.nvidia.com/30f0fac0-2848-40f1-8ae3-ea1eaa295bbf" },
         { "@type": "EducationalOccupationalCredential", "name": "NVIDIA-Certified Associate: Generative AI and LLMs (NCA-GENL)", "credentialCategory": "certification" },
         { "@type": "EducationalOccupationalCredential", "name": "TensorFlow Developer Certificate", "credentialCategory": "certification" },
         { "@type": "EducationalOccupationalCredential", "name": "AI Programming with Python Nanodegree, Udacity", "credentialCategory": "certificate" }
@@ -750,11 +751,17 @@
       <div class="wrap">
         <p class="sheet-no">Sheet 04 — Open source</p>
         <h2 class="title" id="oss-title">Fixes sent upstream.</h2>
-        <p class="oss-total"><b>16 merged pull requests</b> in 9 projects, mostly speed and correctness fixes in the vision and inference tools I use at work.</p>
+        <p class="oss-total"><b>41 merged pull requests</b> in 21 projects, mostly speed and correctness fixes in the vision and inference tools I use at work.</p>
 
         <div class="repo row">
           <h3><a href="https://github.com/ultralytics/ultralytics/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">Ultralytics</a><small>YOLO detection, segmentation and pose</small></h3>
           <ul>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27902">Faster YOLO12 TensorRT engines by fusing area attention into the MHA kernel</a><time datetime="2026-12-23">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27736">Keep loading a TensorRT engine from breaking predictions in other threads</a><time datetime="2026-12-14">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27632">Report the loaded batch size in the predict Speed line</a><time datetime="2026-12-09">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27606">Fix JetPack 7.2 install steps for Orin and add Orin Nano Super benchmarks</a><time datetime="2026-12-08">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27577">Faster validation NMS by building the candidate table for the whole batch at once</a><time datetime="2026-12-07">Dec 2026</time></li>
+            <li><a href="https://github.com/ultralytics/ultralytics/pull/27555">Faster image preparation for YOLO training and validation</a><time datetime="2026-12-05">Dec 2026</time></li>
             <li><a href="https://github.com/ultralytics/ultralytics/pull/27543">Faster rotated NMS, segmentation augmentation, batch normalization and Results.summary(), with identical outputs</a><time datetime="2026-12-04">Dec 2026</time></li>
             <li><a href="https://github.com/ultralytics/ultralytics/pull/27541">Faster semantic segmentation predict on x86 CPUs by upsampling contiguous logits</a><time datetime="2026-12-04">Dec 2026</time></li>
             <li><a href="https://github.com/ultralytics/ultralytics/pull/27512">Faster rotated NMS and OBB validation by computing ProbIoU's shared terms once</a><time datetime="2026-12-03">Dec 2026</time></li>
@@ -765,8 +772,15 @@
         <div class="repo row">
           <h3><a href="https://github.com/NVIDIA/TensorRT/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">NVIDIA TensorRT</a><small>Polygraphy debugging toolkit</small></h3>
           <ul>
+            <li><a href="https://github.com/NVIDIA/TensorRT/pull/5000">Keep pre/post order when padding PyTorch tensors</a><time datetime="2026-12-07">Dec 2026</time></li>
             <li><a href="https://github.com/NVIDIA/TensorRT/pull/4974">Keep cosine similarity independent of output scale</a><time datetime="2026-12-03">Dec 2026</time></li>
             <li><a href="https://github.com/NVIDIA/TensorRT/pull/4972">Apply --val-range to floats from the PyTorch data loader</a><time datetime="2026-12-03">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
+          <h3><a href="https://github.com/onnx/onnx/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">ONNX</a><small>Model format and reference runtime</small></h3>
+          <ul>
+            <li><a href="https://github.com/onnx/onnx/pull/8897">Honour activations in the RNN, GRU and LSTM reference implementations</a><time datetime="2026-12-09">Dec 2026</time></li>
           </ul>
         </div>
         <div class="repo row">
@@ -778,24 +792,51 @@
         <div class="repo row">
           <h3><a href="https://github.com/AravisProject/aravis/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">Aravis</a><small>GigE Vision and USB3 camera library</small></h3>
           <ul>
+            <li><a href="https://github.com/AravisProject/aravis/pull/1148">Fix a ternary operator nested in the true branch of the evaluator</a><time datetime="2026-12-05">Dec 2026</time></li>
             <li><a href="https://github.com/AravisProject/aravis/pull/1146">Ignore NUL padding at the end of GenICam XML data</a><time datetime="2026-12-02">Dec 2026</time></li>
             <li><a href="https://github.com/AravisProject/aravis/pull/1144">Report locked features as read only</a><time datetime="2026-12-01">Dec 2026</time></li>
             <li><a href="https://github.com/AravisProject/aravis/pull/1143">Stop the fake camera reading past the GenICam data</a><time datetime="2026-12-01">Dec 2026</time></li>
           </ul>
         </div>
         <div class="repo row">
+          <h3><a href="https://github.com/CVHub520/X-AnyLabeling/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">X-AnyLabeling</a><small>Image and video annotation tool</small></h3>
+          <ul>
+            <li><a href="https://github.com/CVHub520/X-AnyLabeling/pull/1521">Mark the file modified after removing a polygon vertex</a><time datetime="2026-12-18">Dec 2026</time></li>
+            <li><a href="https://github.com/CVHub520/X-AnyLabeling/pull/1518">Resize RF-DETR inputs as (width, height) for non-square models</a><time datetime="2026-12-18">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
+          <h3><a href="https://github.com/roboflow/rf-detr/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">RF-DETR</a><small>Real-time detection transformer</small></h3>
+          <ul>
+            <li><a href="https://github.com/roboflow/rf-detr/pull/1820">Build the YOLO test split when data.yaml declares ../test/images</a><time datetime="2026-12-09">Dec 2026</time></li>
+          </ul>
+        </div>
+        <div class="repo row">
           <h3><a href="https://github.com/vispy/vispy/pulls?q=is%3Apr+is%3Amerged+author%3AKeval-P">VisPy</a><small>GPU scientific visualisation</small></h3>
           <ul>
+            <li><a href="https://github.com/vispy/vispy/pull/2831">Map integer coordinates as floats in nonlinear transforms</a><time datetime="2026-12-08">Dec 2026</time></li>
+            <li><a href="https://github.com/vispy/vispy/pull/2829">Keep the alpha column in HSV and Lab colour conversions</a><time datetime="2026-12-08">Dec 2026</time></li>
             <li><a href="https://github.com/vispy/vispy/pull/2827">Fix flat and smooth shading for meshes with 2D vertices</a><time datetime="2026-12-04">Dec 2026</time></li>
           </ul>
         </div>
         <div class="repo row">
-          <h3>Other projects<small>Geospatial, networking, CLI and messaging</small></h3>
+          <h3>Other projects<small>Messaging, networking, geospatial, OCR, 3D and CLI</small></h3>
           <ul>
+            <li><a href="https://github.com/aio-libs/async-lru/pull/829">async-lru: make the done-callback benchmark measure the callback again</a><time datetime="2026-12-25">Dec 2026</time></li>
+            <li><a href="https://github.com/pyranges/pyranges0/pull/418">PyRanges: fix insert(..., loc=0) putting the new columns last</a><time datetime="2026-12-20">Dec 2026</time></li>
+            <li><a href="https://github.com/ZFTurbo/Weighted-Boxes-Fusion/pull/82">Weighted Boxes Fusion: skip boxes of zero-weight models</a><time datetime="2026-12-14">Dec 2026</time></li>
+            <li><a href="https://github.com/wookayin/gpustat/pull/191">gpustat: show the W unit for power draw without the limit</a><time datetime="2026-12-14">Dec 2026</time></li>
+            <li><a href="https://github.com/mosquito/aio-pika/pull/762">aio-pika: fix the external credentials example</a><time datetime="2026-12-13">Dec 2026</time></li>
+            <li><a href="https://github.com/mosquito/aio-pika/pull/761">aio-pika: use an exclusive queue in the topics tutorial receiver</a><time datetime="2026-12-13">Dec 2026</time></li>
+            <li><a href="https://github.com/kevin1024/vcrpy/pull/1123">VCR.py: take boto3 cassette connections out of botocore's pools on exit</a><time datetime="2026-12-13">Dec 2026</time></li>
+            <li><a href="https://github.com/svinota/pyroute2/pull/1508">pyroute2: drop late netlink ACKs for finished requests</a><time datetime="2026-12-12">Dec 2026</time></li>
+            <li><a href="https://github.com/rabbitmq/rabbitmq-stream-go-client/pull/553">RabbitMQ stream Go client: return an error from ByteCapacity.From for short values</a><time datetime="2026-12-10">Dec 2026</time></li>
+            <li><a href="https://github.com/rabbitmq/rabbitmq-stream-go-client/pull/550">RabbitMQ stream Go client: add SetInitialOffset to stream options</a><time datetime="2026-12-01">Dec 2026</time></li>
+            <li><a href="https://github.com/mikedh/trimesh/pull/2706">trimesh: find the 3MF root model through _rels/.rels</a><time datetime="2026-12-08">Dec 2026</time></li>
+            <li><a href="https://github.com/mindee/doctr/pull/2267">docTR: rebuild multi-class detection models with their classes in from_hub</a><time datetime="2026-12-07">Dec 2026</time></li>
             <li><a href="https://github.com/stac-utils/pystac/pull/1868">PySTAC: keep query and fragment in relative URL hrefs</a><time datetime="2026-12-01">Dec 2026</time></li>
             <li><a href="https://github.com/ktbyers/netmiko/pull/3930">Netmiko: continue on Arista when 'terminal width' times out</a><time datetime="2026-12-01">Dec 2026</time></li>
             <li><a href="https://github.com/python-cmd2/cmd2/pull/1848">cmd2: submit a pasted secret at its newline</a><time datetime="2026-12-01">Dec 2026</time></li>
-            <li><a href="https://github.com/rabbitmq/rabbitmq-stream-go-client/pull/550">RabbitMQ stream Go client: add SetInitialOffset to stream options</a><time datetime="2026-12-01">Dec 2026</time></li>
           </ul>
         </div>
       </div>
@@ -807,6 +848,10 @@
         <h2 class="title" id="cert-title">Verified credentials.</h2>
         <p class="intro">Select a badge to check it with the issuer.</p>
         <div class="certs">
+          <a class="cert" href="https://credential.nvidia.com/30f0fac0-2848-40f1-8ae3-ea1eaa295bbf" rel="noopener">
+            <img src="nvidia-nca-aiio.png" alt="NVIDIA-Certified Associate: AI Infrastructure and Operations badge" width="132" height="132" loading="lazy" />
+            <span><b>NVIDIA-Certified Associate: AI Infrastructure and Operations</b><small>NVIDIA, NCA-AIIO. Valid 2026 to 2028. Verify with NVIDIA</small></span>
+          </a>
           <a class="cert" href="https://www.credly.com/badges/6a30cfb1-a8ab-4850-bcd2-903a5593a426/public_url" rel="noopener">
             <img src="https://images.credly.com/images/01c81db8-c1f5-41f6-b0f8-ac22442f8fa1/image.png" alt="NVIDIA-Certified Associate: Generative AI LLMs badge" width="132" height="132" loading="lazy" />
             <span><b>NVIDIA-Certified Associate: Generative AI and LLMs</b><small>NVIDIA, NCA-GENL. Valid 2026 to 2028. Verify on Credly</small></span>
